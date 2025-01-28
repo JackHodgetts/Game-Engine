@@ -1,2 +1,5 @@
-﻿  TriangleRenderer.cpp
-  SDLOpenGLStarterAlmostComplete.vcxproj -> C:\Users\S23153521\Downloads\SDLOpenGLStarterAlmostComplete (1)\SDLOpenGLStarterAlmostComplete\x64\Debug\SDLOpenGLStarterAlmostComplete.exe
+﻿  GameEngine.cpp
+  main.cpp
+  TriangleRenderer.cpp
+  Generating Code...
+  SDLOpenGLStarterAlmostComplete.vcxproj -> \\students.uce.ac.uk\filespace\mb20\tic\S23153521\GitHub\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\SDLOpenGLStarterAlmostComplete\x64\Debug\SDLOpenGLStarterAlmostComplete.exe

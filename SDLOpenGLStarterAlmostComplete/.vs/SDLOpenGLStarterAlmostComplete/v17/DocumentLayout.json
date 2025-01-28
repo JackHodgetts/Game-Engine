@@ -1,26 +1,21 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\",
+  "WorkspaceRootPath": "\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\TriangleRenderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|solutionrelative:SDLOpenGLStarterAlmostComplete\\TriangleRenderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\TriangleRenderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\TriangleRenderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|solutionrelative:SDLOpenGLStarterAlmostComplete\\TriangleRenderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\TriangleRenderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|solutionrelative:SDLOpenGLStarterAlmostComplete\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\GameEngine.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|solutionrelative:SDLOpenGLStarterAlmostComplete\\GameEngine.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\GameEngine.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\GameEngine.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|solutionrelative:SDLOpenGLStarterAlmostComplete\\GameEngine.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{49D6E299-05D6-4A93-8B1C-22ED000F9180}|SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete.vcxproj|\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\GameEngine.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -36,11 +31,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "TriangleRenderer.cpp",
-              "DocumentMoniker": "C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\TriangleRenderer.cpp",
+              "DocumentMoniker": "\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\TriangleRenderer.cpp",
               "RelativeDocumentMoniker": "SDLOpenGLStarterAlmostComplete\\TriangleRenderer.cpp",
-              "ToolTip": "C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\TriangleRenderer.cpp",
+              "ToolTip": "\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\TriangleRenderer.cpp",
               "RelativeToolTip": "SDLOpenGLStarterAlmostComplete\\TriangleRenderer.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-01-28T13:34:42.886Z",
               "EditorCaption": ""
@@ -49,53 +44,49 @@
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "TriangleRenderer.h",
-              "DocumentMoniker": "C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\TriangleRenderer.h",
+              "DocumentMoniker": "\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\TriangleRenderer.h",
               "RelativeDocumentMoniker": "SDLOpenGLStarterAlmostComplete\\TriangleRenderer.h",
-              "ToolTip": "C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\TriangleRenderer.h",
+              "ToolTip": "\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\TriangleRenderer.h",
               "RelativeToolTip": "SDLOpenGLStarterAlmostComplete\\TriangleRenderer.h",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-01-28T13:20:15.679Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-01-28T13:20:15.679Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
               "Title": "GameEngine.h",
-              "DocumentMoniker": "C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\GameEngine.h",
+              "DocumentMoniker": "\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\GameEngine.h",
               "RelativeDocumentMoniker": "SDLOpenGLStarterAlmostComplete\\GameEngine.h",
-              "ToolTip": "C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\GameEngine.h",
+              "ToolTip": "\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\GameEngine.h",
               "RelativeToolTip": "SDLOpenGLStarterAlmostComplete\\GameEngine.h",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAABkAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-01-28T11:51:59.333Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-01-28T11:51:59.333Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
               "Title": "main.cpp",
-              "DocumentMoniker": "C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\main.cpp",
+              "DocumentMoniker": "\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\main.cpp",
               "RelativeDocumentMoniker": "SDLOpenGLStarterAlmostComplete\\main.cpp",
-              "ToolTip": "C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\main.cpp",
+              "ToolTip": "\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\main.cpp",
               "RelativeToolTip": "SDLOpenGLStarterAlmostComplete\\main.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-01-28T11:51:56.003Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-01-28T11:51:56.003Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
               "Title": "GameEngine.cpp",
-              "DocumentMoniker": "C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\GameEngine.cpp",
+              "DocumentMoniker": "\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\GameEngine.cpp",
               "RelativeDocumentMoniker": "SDLOpenGLStarterAlmostComplete\\GameEngine.cpp",
-              "ToolTip": "C:\\Users\\S23153521\\Downloads\\SDLOpenGLStarterAlmostComplete (1)\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\GameEngine.cpp",
+              "ToolTip": "\\\\students.uce.ac.uk\\filespace\\mb20\\tic\\S23153521\\GitHub\\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\\SDLOpenGLStarterAlmostComplete\\SDLOpenGLStarterAlmostComplete\\GameEngine.cpp",
               "RelativeToolTip": "SDLOpenGLStarterAlmostComplete\\GameEngine.cpp",
               "ViewState": "AgIAAHIAAAAAAAAAAAAAAIcAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-01-28T11:51:54.184Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-01-28T11:51:54.184Z"
             }
           ]
         }
