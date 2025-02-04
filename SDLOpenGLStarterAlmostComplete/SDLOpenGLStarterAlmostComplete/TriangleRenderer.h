@@ -27,6 +27,8 @@ namespace GE {
 
 		GLint vertexPos2DLocation;
 
+		GLint vertexPos3DLocation;
+
 		GLuint vboTriangle;
 
 	};

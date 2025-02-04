@@ -3,10 +3,16 @@
 
 namespace GE {
 
+	//GLfloat vertexData[] = {
+	//-1.0f, 0.0f,
+	//1.0f, 0.0f,
+	//0.0f, 1.0f
+	//};
+
 	GLfloat vertexData[] = {
-	-1.0f, 0.0f,
-	1.0f, 0.0f,
-	0.0f, 1.0f
+		-1.0f, 0.0f, +1.0f,
+		1.0f, 0.0f, +1.0f,
+		0.0f, 1.0f, +1.0f
 	};
 
 
@@ -43,9 +49,9 @@ namespace GE {
 
 		const GLchar* V_ShaderCode[] = {
 			"#version 410\n"
-			"in vec3 vertexPos2D;\n"
+			"in vec3 vertexPos3D;\n"
 			"void main() {\n"
-			"gl_Position = vec4(vertexPos2D.x, vertexPos2D.y, 0, 1);\n"
+			"gl_Position = vec4(vertexPos3D.x, vertexPos3D.y, vertexPos3D.z, 1);\n"
 			"}\n"
 		};
 
@@ -106,9 +112,9 @@ namespace GE {
 			std::cerr << "Failed to link program" << std::endl;
 		}
 
-		vertexPos2DLocation = glGetAttribLocation(programId, "vertexPos2D");
+		vertexPos3DLocation = glGetAttribLocation(programId, "vertexPos3D");
 
-		if (vertexPos2DLocation == -1) {
+		if (vertexPos3DLocation == -1) {
 
 			std::cerr << "Problem getting vertex2DPos" << std::endl;
 		}
@@ -131,13 +137,13 @@ namespace GE {
 
 		glBindBuffer(GL_ARRAY_BUFFER, vboTriangle);
 
-		glEnableVertexAttribArray(vertexPos2DLocation);
+		glEnableVertexAttribArray(vertexPos3DLocation);
 
-		glVertexAttribPointer(vertexPos2DLocation, 2, GL_FLOAT, GL_FALSE, 2 * sizeof(GLfloat), nullptr);
+		glVertexAttribPointer(vertexPos3DLocation, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(GLfloat), 0);
 
 		glDrawArrays(GL_TRIANGLES, 0, 3);
 
-		glDisableVertexAttribArray(vertexPos2DLocation);
+		glDisableVertexAttribArray(vertexPos3DLocation);
 
 		glBindBuffer(GL_ARRAY_BUFFER, 0);
 
