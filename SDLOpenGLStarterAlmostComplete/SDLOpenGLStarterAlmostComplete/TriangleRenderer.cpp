@@ -5,15 +5,69 @@
 namespace GE {
 
 	//GLfloat vertexData[] = {
-	//-1.0f, 0.0f,
-	//1.0f, 0.0f,
-	//0.0f, 1.0f
+	//	-1.0f, 0.0f, 0.0f,
+	//	1.0f, 0.0f, 0.0f,
+	//	0.0f, 1.0f, 0.0f
 	//};
 
-	GLfloat vertexData[] = {
-		-1.0f, 0.0f, 0.0f,
-		1.0f, 0.0f, 0.0f,
-		0.0f, 1.0f, 0.0f
+	Vertex vertexData[] =
+	{
+		//Vertex(-1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f),
+		//Vertex(1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f),
+		//Vertex(0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f)
+
+				Vertex(-0.5f, -0.5f, -0.5f, 1.0f, 0.0f, 0.0f, 1.0f),
+		Vertex(-0.5f, 0.5f, -0.5f, 1.0f, 0.0f, 0.0f, 1.0f),
+		Vertex(0.5f, -0.5f, -0.5f, 1.0f, 0.0f, 0.0f, 1.0f),
+
+		Vertex(-0.5f, 0.5f, -0.5f, 1.0f, 0.0f, 0.0f, 1.0f),
+		Vertex(0.5f, 0.5f, -0.5f, 1.0f, 0.0f, 0.0f, 1.0f),
+		Vertex(0.5f, -0.5f, -0.5f, 1.0f, 0.0f, 0.0f, 1.0f),
+
+		// Right side face
+		Vertex(0.5f, 0.5f, -0.5f, 0.0f, 1.0f, 0.0f, 1.0f),
+		Vertex(0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 1.0f),
+		Vertex(0.5f, -0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 1.0f),
+
+		Vertex(0.5f, -0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 1.0f),
+		Vertex(0.5f, -0.5f, -0.5f, 0.0f, 1.0f, 0.0f, 1.0f),
+		Vertex(0.5f, 0.5f, -0.5f, 0.0f, 1.0f, 0.0f, 1.0f),
+
+		//// Back face, note that points are in counter clockwise order
+		Vertex(-0.5f, -0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f),
+		Vertex(0.5f, -0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f),
+		Vertex(0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f),
+
+		Vertex(0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f),
+		Vertex(-0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f),
+		Vertex(-0.5f, -0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f),
+
+		//// Left side face, note that points are in counter clockwise order
+		Vertex(-0.5f, 0.5f, 0.5f, 1.0f, 1.0f, 0.0f, 1.0f),
+		Vertex(-0.5f, 0.5f, -0.5f, 1.0f, 1.0f, 0.0f, 1.0f),
+		Vertex(-0.5f, -0.5f, -0.5f, 1.0f, 1.0f, 0.0f, 1.0f),
+
+		Vertex(-0.5f, -0.5f, -0.5f, 1.0f, 1.0f, 0.0f, 1.0f),
+		Vertex(-0.5f, -0.5f, 0.5f, 1.0f, 1.0f, 0.0f, 1.0f),
+		Vertex(-0.5f, 0.5f, 0.5f, 1.0f, 1.0f, 0.0f, 1.0f),
+
+		//// Top face
+		Vertex(-0.5f, 0.5f, -0.5f, 1.0f, 0.0f, 1.0f, 1.0f),
+		Vertex(-0.5f, 0.5f, 0.5f, 1.0f, 0.0f, 1.0f, 1.0f),
+		Vertex(0.5f, 0.5f, 0.5f, 1.0f, 0.0f, 1.0f, 1.0f),
+
+		Vertex(0.5f, 0.5f, 0.5f, 1.0f, 0.0f, 1.0f, 1.0f),
+		Vertex(0.5f, 0.5f, -0.5f, 1.0f, 0.0f, 1.0f, 1.0f),
+		Vertex(-0.5f, 0.5f, -0.5f, 1.0f, 0.0f, 1.0f, 1.0f),
+
+		//// Bottom face, note that points are in counter clockwise order
+		Vertex(-0.5f, -0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 1.0f),
+		Vertex(0.5f, -0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 1.0f),
+		Vertex(0.5f, -0.5f, 0.5f, 0.0f, 1.0f, 1.0f, 1.0f),
+
+		Vertex(0.5f, -0.5f, 0.5f, 0.0f, 1.0f, 1.0f, 1.0f),
+		Vertex(-0.5f, -0.5f, 0.5f, 0.0f, 1.0f, 1.0f, 1.0f),
+		Vertex(-0.5f, -0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 1.0f),
 	};
 
 
@@ -54,11 +108,16 @@ namespace GE {
 		const GLchar* V_ShaderCode[] = {
 			"#version 410\n"
 			"in vec3 vertexPos3D;\n"
+			"in vec4 vColour;\n"
+			"out vec4 fColour;\n"
 			"uniform mat4 viewMat;\n"
 			"uniform mat4 projMat;\n"
 			"uniform mat4 transformMat;\n"
 			"void main() {\n"
-			"gl_Position = projMat * viewMat * transformMat * vec4(vertexPos3D.x, vertexPos3D.y, vertexPos3D.z, 1);\n"
+			"vec4 v = vec4(vertexPos3D.xyz, 1);\n"
+			"v = projMat * viewMat * transformMat * v;\n"
+			"gl_Position = v;\n"
+			"fColour = vColour;\n"
 			"}\n"
 		};
 
@@ -83,10 +142,11 @@ namespace GE {
 
 		const GLchar* F_ShaderCode[] = {
 			"#version 410\n"
+			"in vec4 fColour;\n"
 			"out vec4 fragmentColour;\n"
 			"void main()\n"
 			"{\n"
-			"fragmentColour = vec4(1.0, 0.0, 0.0, 1.0);\n"
+			"fragmentColour = fColour;\n"
 			"}\n"
 		};
 
@@ -124,6 +184,12 @@ namespace GE {
 		if (vertexPos3DLocation == -1) {
 
 			std::cerr << "Problem getting vertex3DPos" << std::endl;
+		}
+
+		vertexColourLocation = glGetAttribLocation(programId, "vColour");
+
+		if (vertexColourLocation == -1) {
+			std::cerr << "Problem getting vColour" << std::endl;
 		}
 
 		viewUniformId = glGetUniformLocation(programId, "viewMat");
@@ -165,11 +231,17 @@ namespace GE {
 
 		glEnableVertexAttribArray(vertexPos3DLocation);
 
-		glVertexAttribPointer(vertexPos3DLocation, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(GLfloat), 0);
+		glVertexAttribPointer(vertexPos3DLocation, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void *) offsetof(Vertex, x));
 
-		glDrawArrays(GL_TRIANGLES, 0, 3);
+		glEnableVertexAttribArray(vertexColourLocation);
+
+		glVertexAttribPointer(vertexColourLocation, 4, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, r));
+
+		glDrawArrays(GL_TRIANGLES, 0, sizeof(vertexData) / sizeof(Vertex));
 
 		glDisableVertexAttribArray(vertexPos3DLocation);
+
+		glDisableVertexAttribArray(vertexColourLocation);
 
 		glBindBuffer(GL_ARRAY_BUFFER, 0);
 

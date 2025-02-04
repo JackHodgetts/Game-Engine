@@ -8,6 +8,29 @@
 
 namespace GE {
 
+	struct Vertex 
+	{
+		float x, y, z;
+		float r, g, b, a;
+
+
+		Vertex(float _x, float _y, float _z, float _r, float _g, float _b, float _a) {
+			x = _x;
+			y = _y;
+			z = _z;
+
+			r = _r;
+			g = _g;
+			b = _b;
+			a = _a;
+		}
+
+		Vertex() {
+			x = y = z = 0.0f;
+			r = g = b = a = 0.0f;
+		}
+	};
+
 	class TriangleRenderer
 	{
 	public:
@@ -84,6 +107,8 @@ namespace GE {
 		//GLint vertexPos2DLocation;
 
 		GLint vertexPos3DLocation;
+
+		GLint vertexColourLocation;
 
 		GLuint vboTriangle;
 
