@@ -22,14 +22,14 @@ namespace GE {
 
 		// ADD CODE FOR STEP 16 HERE
 		// Set the OpenGL version for the program
-		SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
-		SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 1);
+		SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 4);
+		SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 1);
 
 
 		// Set the type of profile which is core meaning modern OpenGL
 		// means no legacy features for backwards compatibility
 
-		SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
+		SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_COMPATIBILITY);
 
 
 		// Create the window and frame features
@@ -87,6 +87,18 @@ namespace GE {
 			return false;
 		}
 
+		cam = new Camera(glm::vec3(0.0f, 0.0f, 5.0f),
+			glm::vec3(0.0f, 0.0f, 0.0f),
+			glm::vec3(0.0f, 1.0f, 0.0f),
+			45.0f, 640.0f / 480.0f, 0.1f, 100.0f);
+
+		triangle = new TriangleRenderer();
+
+		triangle->init();
+
+		triangle->setPos(0.0f, 0.0f, 0.0f);
+		triangle->setScale(1.0f, 1.0f, 1.0f);
+
 
 		// Got this far then must have been successful setting up SDL and OpenGL
 		return true;
@@ -121,35 +133,13 @@ namespace GE {
 	// Draw method.  Will modify this to render more complex scenes
 	// For now clears the background
 	void GameEngine::draw() {
-		// ADD CODE FOR STEP 24 HERE
 
-		glClearColor(0.392f, 0.584f, 0.929f, 1.0f);
+		glClearColor(0.392f, 0.584, 0.929, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);
 
-		glBegin(GL_TRIANGLES);
-			glColor3f(1.0f, 0.0f, 0.0f);
-			glVertex2f(-1.0f, 0.0f);
-			glColor3f(1.0f, 0.0f, 0.0f);
-			glVertex2f(1.0f, 0.0f);
-			glColor3f(1.0f, 0.0f, 0.0f);
-			glVertex2f(0.0f, 1.0f);
-		glEnd();
-
-
+		triangle->draw(cam);
 
 		SDL_GL_SwapWindow(window);
-
-
-		// INSERT CODE FOR OPEN TASK ON PAGE 21 HERE
-		// Draw a primitive (triangle) using immediate mode OpenGL
-		// immediate mode involves sending graphics commands to OpenGL
-		// to render.  Easy to use but not very efficient because
-		// OpenGL is getting commands on an ad-hoc basis.  Makes it
-		// difficult for OpenGL to optimise rendering because doesn't
-		// know what's coming next.  Immediate mode is not to be used
-		// for the assignment
-
-		// ADD SDL_GL_SwapWindow BELOW HERE AS NEED TO LEAVE SPACE FOR OPEN TASK CODE ABOVE
 
 
 	}
@@ -157,6 +147,12 @@ namespace GE {
 	// Shutdown method closes OpenGL and SDL down
 	// Will need to modify when we create additional objects
 	void GameEngine::shutdown() {
+		if (triangle != nullptr) {
+			triangle->destroy();
+			
+			delete triangle;
+		}
+
 		SDL_DestroyWindow(window);
 
 		window = nullptr;

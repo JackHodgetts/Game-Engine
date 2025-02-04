@@ -3,6 +3,8 @@
 #include <GL/glew.h>
 #include <SDL.h>
 #include <SDL_opengl.h>
+#include "Camera.h"
+#include "TriangleRenderer.h"
 
 namespace GE {
 
@@ -30,6 +32,10 @@ namespace GE {
 
 		// SDL Gl context to represent OpenGL in the program
 		SDL_GLContext glContext;
+
+		Camera* cam;
+
+		TriangleRenderer* triangle;
 	};
 
 	// Helper function
