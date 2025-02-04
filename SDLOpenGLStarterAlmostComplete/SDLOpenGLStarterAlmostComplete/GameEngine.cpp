@@ -126,7 +126,8 @@ namespace GE {
 	// Update method which updates the game logic
 	// Does nothing for this example
 	void GameEngine::update() {
-	
+		
+		triangle->setRotation(0.0f, triangle->getRotY() + 2.5f, 0.0f);
 
 	}
 

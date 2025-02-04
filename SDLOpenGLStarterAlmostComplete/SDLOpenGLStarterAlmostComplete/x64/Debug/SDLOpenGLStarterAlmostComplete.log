@@ -1,2 +1,4 @@
-﻿  TriangleRenderer.cpp
+﻿  GameEngine.cpp
+\\students.uce.ac.uk\filespace\mb20\tic\S23153521\GitHub\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\SDLOpenGLStarterAlmostComplete\SDLOpenGLStarterAlmostComplete\GameEngine.cpp(138,31): warning C4305: 'argument': truncation from 'double' to 'GLclampf'
+\\students.uce.ac.uk\filespace\mb20\tic\S23153521\GitHub\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\SDLOpenGLStarterAlmostComplete\SDLOpenGLStarterAlmostComplete\GameEngine.cpp(138,24): warning C4305: 'argument': truncation from 'double' to 'GLclampf'
   SDLOpenGLStarterAlmostComplete.vcxproj -> \\students.uce.ac.uk\filespace\mb20\tic\S23153521\GitHub\design-and-implement-3d-game-level-scene-using-opengl-api-JackHodgetts3\SDLOpenGLStarterAlmostComplete\x64\Debug\SDLOpenGLStarterAlmostComplete.exe
