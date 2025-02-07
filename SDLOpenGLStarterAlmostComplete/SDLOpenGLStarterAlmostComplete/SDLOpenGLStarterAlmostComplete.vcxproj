@@ -80,7 +80,7 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
     <IncludePath>..\glew-2.1.0\include;..\SDL2-2.26.2\include;$(VC_IncludePath);$(WindowsSDK_IncludePath);..\glm-1.0.1-light;..\assimp\include</IncludePath>
-    <LibraryPath>..\glew-2.1.0\lib\Release\x64;..\SDL2-2.26.2\lib\x64;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64);..\assimp\lib</LibraryPath>
+    <LibraryPath>..\glew-2.1.0\lib\Release\x64;..\SDL2-2.26.2\lib\x64;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64);..\assimp\lib\x64</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
@@ -150,14 +150,12 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Model.cpp" />
     <ClCompile Include="ModelRenderer.cpp" />
-    <ClCompile Include="TriangleRenderer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Camera.h" />
     <ClInclude Include="GameEngine.h" />
     <ClInclude Include="Model.h" />
     <ClInclude Include="ModelRenderer.h" />
-    <ClInclude Include="TriangleRenderer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
