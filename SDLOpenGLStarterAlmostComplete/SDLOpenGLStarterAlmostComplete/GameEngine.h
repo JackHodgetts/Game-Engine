@@ -4,7 +4,9 @@
 #include <SDL.h>
 #include <SDL_opengl.h>
 #include "Camera.h"
-#include "TriangleRenderer.h"
+//#include "TriangleRenderer.h"
+#include "Model.h"
+#include "ModelRenderer.h"
 
 namespace GE {
 
@@ -35,7 +37,10 @@ namespace GE {
 
 		Camera* cam;
 
-		TriangleRenderer* triangle;
+		Model* m;
+		ModelRenderer* mr;
+
+		//TriangleRenderer* triangle;
 	};
 
 	// Helper function

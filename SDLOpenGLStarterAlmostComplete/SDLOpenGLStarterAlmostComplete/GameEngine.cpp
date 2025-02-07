@@ -92,12 +92,21 @@ namespace GE {
 			glm::vec3(0.0f, 1.0f, 0.0f),
 			45.0f, 640.0f / 480.0f, 0.1f, 100.0f);
 
-		triangle = new TriangleRenderer();
+		m = new Model();
 
-		triangle->init();
+		bool result = m->loadFromFile(".\\monkey.obj");
 
-		triangle->setPos(0.0f, 0.0f, 0.0f);
-		triangle->setScale(1.0f, 1.0f, 1.0f);
+		if (!result) {
+			std::cerr << "Failed to load Model" << std::endl;
+		}
+
+		mr = new ModelRenderer();
+
+		mr->init();
+
+		mr->setPos(0.0f, 0.0f, 20.f);
+
+
 
 
 		// Got this far then must have been successful setting up SDL and OpenGL
@@ -127,7 +136,7 @@ namespace GE {
 	// Does nothing for this example
 	void GameEngine::update() {
 		
-		triangle->setRotation(0.0f, triangle->getRotY() + 2.5f, 0.0f);
+		mr->setRotation(0.0f, mr->getRotY() + 2.5f, 0.0f);
 
 	}
 
@@ -138,7 +147,7 @@ namespace GE {
 		glClearColor(0.392f, 0.584, 0.929, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);
 
-		triangle->draw(cam);
+		mr->draw(cam, m);
 
 		SDL_GL_SwapWindow(window);
 
@@ -148,11 +157,14 @@ namespace GE {
 	// Shutdown method closes OpenGL and SDL down
 	// Will need to modify when we create additional objects
 	void GameEngine::shutdown() {
-		if (triangle != nullptr) {
-			triangle->destroy();
-			
-			delete triangle;
-		}
+		//if (triangle != nullptr) {
+		//	triangle->destroy();
+		//	
+		//	delete triangle;
+		//}
+
+		delete m;
+		delete mr;
 
 		SDL_DestroyWindow(window);
 
