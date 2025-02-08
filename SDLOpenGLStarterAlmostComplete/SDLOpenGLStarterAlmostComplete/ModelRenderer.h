@@ -79,13 +79,15 @@ namespace GE
 
 		GLuint programId;
 
-		GLuint vertrexLocation;
+		GLuint vertexLocation;
 
-		GLuint vertrexFragmentColourLocation;
+		GLuint vertexFragmentColourLocation;
 		
 		float pos_x, pos_y, pos_z;
 		float rot_x, rot_y, rot_z;
 		float scale_x, scale_y, scale_z;
+
+		GLuint vbo;
 
 		GLuint transformUniformId;
 		GLuint viewUniformId;

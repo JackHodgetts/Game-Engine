@@ -4,10 +4,12 @@
 #include <assimp/scene.h>
 #include <assimp/postprocess.h>
 #include <vector>
+#include <iostream>
 
 namespace GE {
 
 	bool Model::loadFromFile(const char* filename) {
+		std::cout << "Attempting to load model from file: " << filename << std::endl;
 
 		std::vector<Vertex> loadedVertices;
 
@@ -16,8 +18,13 @@ namespace GE {
 		const aiScene* pScene = imp.ReadFile(filename, aiProcessPreset_TargetRealtime_Quality);
 
 		if (!pScene) {
+			std::cerr << "ERROR: Assimp failed to load model from " << filename << std::endl;
+			std::cerr << "Assimp error: " << imp.GetErrorString() << std::endl;
 			return false;
 		}
+
+		std::cout << "Successfully loaded model: " << filename << std::endl;
+		std::cout << "Number of meshes found: " << pScene->mNumMeshes << std::endl;
 
 		for (int MeshIdx = 0; MeshIdx < pScene->mNumMeshes; MeshIdx++) {
 			const aiMesh* mesh = pScene->mMeshes[MeshIdx];

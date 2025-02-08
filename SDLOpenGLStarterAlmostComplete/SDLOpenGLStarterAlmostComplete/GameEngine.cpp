@@ -94,19 +94,22 @@ namespace GE {
 
 		m = new Model();
 
-		bool result = m->loadFromFile(".\\monkey.obj");
+		std::cout << "Attempting to load model from path: .\\cherrytree.obj" << std::endl;
+		bool result = m->loadFromFile(".\\cherrytree.obj");
 
 		if (!result) {
-			std::cerr << "Failed to load Model" << std::endl;
+			std::cerr << "Failed to load Model from .\\cherrytree.obj" << std::endl;
+			return false;
+		}
+		else {
+			std::cout << "Model loaded successfully!" << std::endl;
 		}
 
 		mr = new ModelRenderer();
 
 		mr->init();
 
-		mr->setPos(0.0f, 0.0f, 20.f);
-
-
+		mr->setPos(0.0f, -5.0f, -20.0f);
 
 
 		// Got this far then must have been successful setting up SDL and OpenGL

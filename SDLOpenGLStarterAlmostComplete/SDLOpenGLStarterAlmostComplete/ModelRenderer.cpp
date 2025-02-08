@@ -4,8 +4,6 @@
 
 namespace GE {
 
-
-
 	ModelRenderer::ModelRenderer()
 	{
 		pos_x = pos_y = pos_z = 0.0f;
@@ -15,9 +13,11 @@ namespace GE {
 
 		programId = 0;
 
-		vertrexLocation = 0;
+		vertexLocation = 0;
 
-		vertrexFragmentColourLocation = 0;
+		vertexFragmentColourLocation = 0;
+
+		vbo = 0;
 
 		transformUniformId = 0;
 		viewUniformId = 0;
@@ -48,6 +48,7 @@ namespace GE {
 
 	void ModelRenderer::init()
 	{
+		std::cout << "Initializing ModelRenderer..." << std::endl;
 
 		GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
 
@@ -125,22 +126,24 @@ namespace GE {
 			std::cerr << "Failed to link program" << std::endl;
 		}
 
-		vertrexLocation = glGetAttribLocation(programId, "vertexPos3D");
+		vertexLocation = glGetAttribLocation(programId, "vertexPos3D");
 
-		if (vertrexLocation == -1) {
+		if (vertexLocation == -1) {
 
 			std::cerr << "Problem getting vertex3DPos" << std::endl;
 		}
 
-		vertrexFragmentColourLocation = glGetAttribLocation(programId, "vColour");
+		vertexFragmentColourLocation = glGetAttribLocation(programId, "vColour");
 
-		if (vertrexFragmentColourLocation == -1) {
+		if (vertexFragmentColourLocation == -1) {
 			std::cerr << "Problem getting vColour" << std::endl;
 		}
 
 		viewUniformId = glGetUniformLocation(programId, "viewMat");
 		projectionUniformId = glGetUniformLocation(programId, "projMat");
 		transformUniformId = glGetUniformLocation(programId, "transformMat");
+
+		std::cout << "ModelRenderer initialized." << std::endl;
 	}
 
 	void ModelRenderer::update()
@@ -149,6 +152,9 @@ namespace GE {
 
 	void ModelRenderer::draw(Camera* cam, Model* model)
 	{
+		std::cout << "Drawing model with " << model->getNumVertices() << " vertices." << std::endl;
+
+
 		glm::mat4 transformationMat = glm::mat4(1.0f);
 
 		transformationMat = glm::translate(transformationMat, glm::vec3(pos_x, pos_y, pos_z));
@@ -168,31 +174,43 @@ namespace GE {
 
 		glBindBuffer(GL_ARRAY_BUFFER, model->getVertices());
 
-		glEnableVertexAttribArray(vertrexLocation);
+		glEnableVertexAttribArray(vertexLocation);
 
-		glVertexAttribPointer(vertrexLocation, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, x));
+		glVertexAttribPointer(vertexLocation, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, x));
 
-		glEnableVertexAttribArray(vertrexFragmentColourLocation);
+		glEnableVertexAttribArray(vertexFragmentColourLocation);
 
-		glVertexAttribPointer(vertrexFragmentColourLocation, 4, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, r));
+		glVertexAttribPointer(vertexFragmentColourLocation, 4, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, r));
 
 		glDrawArrays(GL_TRIANGLES, 0, model->getNumVertices());
 
-		glDisableVertexAttribArray(vertrexLocation);
+		glDisableVertexAttribArray(vertexLocation);
 
-		glDisableVertexAttribArray(vertrexFragmentColourLocation);
+		glDisableVertexAttribArray(vertexFragmentColourLocation);
 
 		glBindBuffer(GL_ARRAY_BUFFER, 0);
 
 		glUseProgram(0);
+
+		std::cout << "Model drawn successfully." << std::endl;
+
+		std::cout << "Model Position: (" << pos_x << ", " << pos_y << ", " << pos_z << ")\n";
+		std::cout << "Model Rotation: (" << rot_x << ", " << rot_y << ", " << rot_z << ")\n";
+		std::cout << "Model Scale: (" << scale_x << ", " << scale_y << ", " << scale_z << ")\n";
 	}
 
 	void ModelRenderer::destroy()
 	{
+		std::cout << "Destroying ModelRenderer..." << std::endl;
+
+		if (vbo != 0) {
+			glDeleteBuffers(1, &vbo);
+			vbo = 0;  // Reset after deletion
+			std::cout << "VBO deleted successfully." << std::endl;
+		}
+
 		glDeleteProgram(programId);
-
-		//glDeleteBuffers(1, model->getVertices());
-
+		std::cout << "Shader program deleted." << std::endl;
 	}
 
 
