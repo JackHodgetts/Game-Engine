@@ -37,7 +37,8 @@ namespace GE {
 
 		Camera* cam;
 
-		Model* m;
+		Model* m1;
+		Model* m2;
 		ModelRenderer* mr;
 
 		//TriangleRenderer* triangle;

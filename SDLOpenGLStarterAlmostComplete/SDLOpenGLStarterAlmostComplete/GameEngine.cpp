@@ -92,10 +92,15 @@ namespace GE {
 			glm::vec3(0.0f, 1.0f, 0.0f),
 			45.0f, 640.0f / 480.0f, 0.1f, 100.0f);
 
-		m = new Model();
+		m1 = new Model();
 
 		std::cout << "Attempting to load model from path: .\\cherrytree.obj" << std::endl;
-		bool result = m->loadFromFile(".\\cherrytree.obj");
+		bool result = m1->loadFromFile(".\\cherrytree.obj");
+
+		m2 = new Model();
+
+		std::cout << "Attempting to load model from path: .\\monkey.obj" << std::endl;
+		bool result1 = m2->loadFromFile(".\\monkey.obj");
 
 		if (!result) {
 			std::cerr << "Failed to load Model from .\\cherrytree.obj" << std::endl;
@@ -150,7 +155,8 @@ namespace GE {
 		glClearColor(0.392f, 0.584, 0.929, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);
 
-		mr->draw(cam, m);
+		mr->draw(cam, m1);
+		mr->draw(cam, m2);
 
 		SDL_GL_SwapWindow(window);
 
@@ -166,7 +172,8 @@ namespace GE {
 		//	delete triangle;
 		//}
 
-		delete m;
+		delete m1;
+		delete m2;
 		delete mr;
 
 		SDL_DestroyWindow(window);
