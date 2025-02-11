@@ -96,35 +96,17 @@ namespace GE {
 
 		std::cout << "Attempting to load model from path: .\\cherrytree.obj" << std::endl;
 		bool result = m1->loadFromFile(".\\cherrytree.obj");
-
-		m2 = new Model();
-
-		std::cout << "Attempting to load model from path: .\\monkey.obj" << std::endl;
-		bool result1 = m2->loadFromFile(".\\monkey.obj");
-
-		m3 = new Model();
-
-		std::cout << "Attempting to load model from path: .\\lampost.obj" << std::endl;
-		bool result2 = m3->loadFromFile(".\\lampost.obj");
-
-		m4 = new Model();
-
-		std::cout << "Attempting to load model from path: .\\fence.obj" << std::endl;
-		bool result3 = m4->loadFromFile(".\\fence.obj");
-
-		if (!result2) {
-			std::cerr << "Failed to load Model from .\\cherrytree.obj" << std::endl;
-			//return false;
-		}
-		else {
-			std::cout << "Model loaded successfully!" << std::endl;
-		}
-
+		
 		mr = new ModelRenderer();
 
 		mr->init();
 
 		mr->setPos(0.0f, -5.0f, -20.0f);
+
+		m2 = new Model();
+
+		std::cout << "Attempting to load model from path: .\\monkey.obj" << std::endl;
+		bool result1 = m2->loadFromFile(".\\monkey.obj");
 
 		mr1 = new ModelRenderer();
 
@@ -132,11 +114,21 @@ namespace GE {
 
 		mr1->setPos(-5.0f, -5.0f, -20.0f);
 
+		m3 = new Model();
+
+		std::cout << "Attempting to load model from path: .\\lampost.obj" << std::endl;
+		bool result2 = m3->loadFromFile(".\\lampost.obj");
+
 		mr2 = new ModelRenderer();
 
 		mr2->init();
 
 		mr2->setPos(-3.0f, 2.0f, -2.0f);
+
+		m4 = new Model();
+
+		std::cout << "Attempting to load model from path: .\\fence.obj" << std::endl;
+		bool result3 = m4->loadFromFile(".\\fence.obj");
 
 		mr3 = new ModelRenderer();
 
@@ -145,6 +137,33 @@ namespace GE {
 		mr3->setPos(2.0f, 2.0f, -20.0f);
 
 		mr3->setScale(2.0f, 2.0f, 2.0f);
+
+
+		//mr = new ModelRenderer();
+
+		//mr->init();
+
+		//mr->setPos(0.0f, -5.0f, -20.0f);
+
+		//mr1 = new ModelRenderer();
+
+		//mr1->init();
+
+		//mr1->setPos(-5.0f, -5.0f, -20.0f);
+
+		//mr2 = new ModelRenderer();
+
+		//mr2->init();
+
+		//mr2->setPos(-3.0f, 2.0f, -2.0f);
+
+		//mr3 = new ModelRenderer();
+
+		//mr3->init();
+
+		//mr3->setPos(2.0f, 2.0f, -20.0f);
+
+		//mr3->setScale(2.0f, 2.0f, 2.0f);
 
 
 		// Got this far then must have been successful setting up SDL and OpenGL
