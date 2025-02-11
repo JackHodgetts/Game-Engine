@@ -102,9 +102,19 @@ namespace GE {
 		std::cout << "Attempting to load model from path: .\\monkey.obj" << std::endl;
 		bool result1 = m2->loadFromFile(".\\monkey.obj");
 
-		if (!result) {
+		m3 = new Model();
+
+		std::cout << "Attempting to load model from path: .\\lampost.obj" << std::endl;
+		bool result2 = m3->loadFromFile(".\\lampost.obj");
+
+		m4 = new Model();
+
+		std::cout << "Attempting to load model from path: .\\fence.obj" << std::endl;
+		bool result3 = m4->loadFromFile(".\\fence.obj");
+
+		if (!result2) {
 			std::cerr << "Failed to load Model from .\\cherrytree.obj" << std::endl;
-			return false;
+			//return false;
 		}
 		else {
 			std::cout << "Model loaded successfully!" << std::endl;
@@ -115,6 +125,26 @@ namespace GE {
 		mr->init();
 
 		mr->setPos(0.0f, -5.0f, -20.0f);
+
+		mr1 = new ModelRenderer();
+
+		mr1->init();
+
+		mr1->setPos(-5.0f, -5.0f, -20.0f);
+
+		mr2 = new ModelRenderer();
+
+		mr2->init();
+
+		mr2->setPos(-3.0f, 2.0f, -2.0f);
+
+		mr3 = new ModelRenderer();
+
+		mr3->init();
+
+		mr3->setPos(2.0f, 2.0f, -20.0f);
+
+		mr3->setScale(2.0f, 2.0f, 2.0f);
 
 
 		// Got this far then must have been successful setting up SDL and OpenGL
@@ -156,7 +186,9 @@ namespace GE {
 		glClear(GL_COLOR_BUFFER_BIT);
 
 		mr->draw(cam, m1);
-		mr->draw(cam, m2);
+		mr1->draw(cam, m2);
+		mr2->draw(cam, m3);
+		mr3->draw(cam, m4);
 
 		SDL_GL_SwapWindow(window);
 
@@ -166,15 +198,15 @@ namespace GE {
 	// Shutdown method closes OpenGL and SDL down
 	// Will need to modify when we create additional objects
 	void GameEngine::shutdown() {
-		//if (triangle != nullptr) {
-		//	triangle->destroy();
-		//	
-		//	delete triangle;
-		//}
 
 		delete m1;
 		delete m2;
+		delete m3;
+		delete m4;
 		delete mr;
+		delete mr1;
+		delete mr2;
+		delete mr3;
 
 		SDL_DestroyWindow(window);
 

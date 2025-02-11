@@ -39,7 +39,12 @@ namespace GE {
 
 		Model* m1;
 		Model* m2;
+		Model* m3;
+		Model* m4;
 		ModelRenderer* mr;
+		ModelRenderer* mr1;
+		ModelRenderer* mr2;
+		ModelRenderer* mr3;
 
 		//TriangleRenderer* triangle;
 	};

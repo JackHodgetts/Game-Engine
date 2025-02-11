@@ -152,7 +152,7 @@ namespace GE {
 
 	void ModelRenderer::draw(Camera* cam, Model* model)
 	{
-		std::cout << "Drawing model with " << model->getNumVertices() << " vertices." << std::endl;
+		//std::cout << "Drawing model with " << model->getNumVertices() << " vertices." << std::endl;
 
 
 		glm::mat4 transformationMat = glm::mat4(1.0f);
@@ -192,11 +192,11 @@ namespace GE {
 
 		glUseProgram(0);
 
-		std::cout << "Model drawn successfully." << std::endl;
+		//std::cout << "Model drawn successfully." << std::endl;
 
-		std::cout << "Model Position: (" << pos_x << ", " << pos_y << ", " << pos_z << ")\n";
-		std::cout << "Model Rotation: (" << rot_x << ", " << rot_y << ", " << rot_z << ")\n";
-		std::cout << "Model Scale: (" << scale_x << ", " << scale_y << ", " << scale_z << ")\n";
+		//std::cout << "Model Position: (" << pos_x << ", " << pos_y << ", " << pos_z << ")\n";
+		//std::cout << "Model Rotation: (" << rot_x << ", " << rot_y << ", " << rot_z << ")\n";
+		//std::cout << "Model Scale: (" << scale_x << ", " << scale_y << ", " << scale_z << ")\n";
 	}
 
 	void ModelRenderer::destroy()
