@@ -22,8 +22,6 @@ namespace GE {
 		}
 	};
 
-	//Add mat to viewMat and projectionMat
-
 	const float SIDE = 1.0f;
 
 	CubeVertex cube[] = {
