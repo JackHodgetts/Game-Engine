@@ -3,6 +3,7 @@
 #include <GL/glew.h>
 #include "Camera.h"
 #include "Model.h"
+#include "Texture.h"
 
 namespace GE 
 {
@@ -75,13 +76,17 @@ namespace GE
 			scale_z = sz;
 		}
 
+		void setTexture(Texture* _tex) {
+			tex = _tex;
+		}
+
 	private:
 
 		GLuint programId;
 
 		GLuint vertexLocation;
 
-		GLuint vertexFragmentColourLocation;
+		GLuint vertexUVLocation;
 		
 		float pos_x, pos_y, pos_z;
 		float rot_x, rot_y, rot_z;
@@ -92,6 +97,9 @@ namespace GE
 		GLuint transformUniformId;
 		GLuint viewUniformId;
 		GLuint projectionUniformId;
+		GLuint samplerId;
+
+		Texture* tex;
 	};
 }
 

@@ -15,7 +15,7 @@ namespace GE {
 
 		vertexLocation = 0;
 
-		vertexFragmentColourLocation = 0;
+		vertexUVLocation = 0;
 
 		vbo = 0;
 
@@ -55,8 +55,8 @@ namespace GE {
 		const GLchar* V_ShaderCode[] = {
 			"#version 410\n"
 			"in vec3 vertexPos3D;\n"
-			"in vec4 vColour;\n"
-			"out vec4 fColour;\n"
+			"in vec2 vUV;\n"
+			"out vec2 uv;\n"
 			"uniform mat4 viewMat;\n"
 			"uniform mat4 projMat;\n"
 			"uniform mat4 transformMat;\n"
@@ -64,7 +64,7 @@ namespace GE {
 			"vec4 v = vec4(vertexPos3D.xyz, 1);\n"
 			"v = projMat * viewMat * transformMat * v;\n"
 			"gl_Position = v;\n"
-			"fColour = vColour;\n"
+			"uv = vUV;\n"
 			"}\n"
 		};
 
@@ -89,11 +89,12 @@ namespace GE {
 
 		const GLchar* F_ShaderCode[] = {
 			"#version 410\n"
-			"in vec4 fColour;\n"
+			"in vec2 uv;\n"
+			"uniform sampler2D sampler;\n"
 			"out vec4 fragmentColour;\n"
 			"void main()\n"
 			"{\n"
-			"fragmentColour = fColour;\n"
+			"fragmentColour = texture(sampler, uv).rgba;\n"
 			"}\n"
 		};
 
@@ -133,15 +134,16 @@ namespace GE {
 			std::cerr << "Problem getting vertex3DPos" << std::endl;
 		}
 
-		vertexFragmentColourLocation = glGetAttribLocation(programId, "vColour");
+		vertexUVLocation = glGetAttribLocation(programId, "vUV");
 
-		if (vertexFragmentColourLocation == -1) {
-			std::cerr << "Problem getting vColour" << std::endl;
+		if (vertexUVLocation == -1) {
+			std::cerr << "Problem getting vUV" << std::endl;
 		}
 
 		viewUniformId = glGetUniformLocation(programId, "viewMat");
 		projectionUniformId = glGetUniformLocation(programId, "projMat");
 		transformUniformId = glGetUniformLocation(programId, "transformMat");
+		samplerId = glGetUniformLocation(programId, "sampler");
 
 		std::cout << "ModelRenderer initialized." << std::endl;
 	}
@@ -154,6 +156,7 @@ namespace GE {
 	{
 		//std::cout << "Drawing model with " << model->getNumVertices() << " vertices." << std::endl;
 
+		glEnable(GL_CULL_FACE);
 
 		glm::mat4 transformationMat = glm::mat4(1.0f);
 
@@ -178,19 +181,25 @@ namespace GE {
 
 		glVertexAttribPointer(vertexLocation, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, x));
 
-		glEnableVertexAttribArray(vertexFragmentColourLocation);
+		glEnableVertexAttribArray(vertexUVLocation);
 
-		glVertexAttribPointer(vertexFragmentColourLocation, 4, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, r));
+		glVertexAttribPointer(vertexUVLocation, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, u));
+
+		glActiveTexture(GL_TEXTURE);
+		glUniform1i(samplerId, 0);
+		glBindTexture(GL_TEXTURE_2D, tex->getTextureName());
 
 		glDrawArrays(GL_TRIANGLES, 0, model->getNumVertices());
 
 		glDisableVertexAttribArray(vertexLocation);
 
-		glDisableVertexAttribArray(vertexFragmentColourLocation);
+		glDisableVertexAttribArray(vertexUVLocation);
 
 		glBindBuffer(GL_ARRAY_BUFFER, 0);
 
 		glUseProgram(0);
+
+		glDisable(GL_CULL_FACE);
 
 		//std::cout << "Model drawn successfully." << std::endl;
 

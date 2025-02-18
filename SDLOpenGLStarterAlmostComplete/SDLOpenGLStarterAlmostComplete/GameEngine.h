@@ -46,6 +46,8 @@ namespace GE {
 		ModelRenderer* mr2;
 		ModelRenderer* mr3;
 
+		Texture* tex;
+
 		//TriangleRenderer* triangle;
 	};
 

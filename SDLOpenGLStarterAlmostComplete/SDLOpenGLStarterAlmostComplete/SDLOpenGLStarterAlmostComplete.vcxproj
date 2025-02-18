@@ -79,8 +79,8 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>..\glew-2.1.0\include;..\SDL2-2.26.2\include;$(VC_IncludePath);$(WindowsSDK_IncludePath);..\glm-1.0.1-light;..\assimp\include</IncludePath>
-    <LibraryPath>..\glew-2.1.0\lib\Release\x64;..\SDL2-2.26.2\lib\x64;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64);..\assimp\lib\x64</LibraryPath>
+    <LibraryPath>..\glew-2.1.0\lib\Release\x64;..\SDL2-2.26.2\lib\x64;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64);..\assimp\lib\x64;..\SDL2_image-2.8.2\lib\x64</LibraryPath>
+    <IncludePath>..\SDL2-2.26.2\include;..\glew-2.1.0\include;..\glm-1.0.1-light;..\assimp\include;..\SDL2_image-2.8.2\include;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
@@ -125,7 +125,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>opengl32.lib;glew32.lib;SDL2.lib;SDL2main.lib;assimp-vc142-mtd.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>opengl32.lib;glew32.lib;SDL2.lib;SDL2main.lib;assimp-vc142-mtd.lib;SDL2_image.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -150,12 +150,14 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Model.cpp" />
     <ClCompile Include="ModelRenderer.cpp" />
+    <ClCompile Include="Texture.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Camera.h" />
     <ClInclude Include="GameEngine.h" />
     <ClInclude Include="Model.h" />
     <ClInclude Include="ModelRenderer.h" />
+    <ClInclude Include="Texture.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

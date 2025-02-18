@@ -92,58 +92,21 @@ namespace GE {
 			glm::vec3(0.0f, 1.0f, 0.0f),
 			45.0f, 640.0f / 480.0f, 0.1f, 100.0f);
 
-		m1 = new Model();
+		//m1 = new Model();
 
-		std::cout << "Attempting to load model from path: .\\cherrytree.obj" << std::endl;
-		bool result = m1->loadFromFile(".\\cherrytree.obj");
-		
-		mr = new ModelRenderer();
-
-		mr->init();
-
-		mr->setPos(0.0f, -5.0f, -20.0f);
-
-		m2 = new Model();
-
-		std::cout << "Attempting to load model from path: .\\monkey.obj" << std::endl;
-		bool result1 = m2->loadFromFile(".\\monkey.obj");
-
-		mr1 = new ModelRenderer();
-
-		mr1->init();
-
-		mr1->setPos(-5.0f, -5.0f, -20.0f);
-
-		m3 = new Model();
-
-		std::cout << "Attempting to load model from path: .\\lampost.obj" << std::endl;
-		bool result2 = m3->loadFromFile(".\\lampost.obj");
-
-		mr2 = new ModelRenderer();
-
-		mr2->init();
-
-		mr2->setPos(-3.0f, 2.0f, -2.0f);
-
-		m4 = new Model();
-
-		std::cout << "Attempting to load model from path: .\\fence.obj" << std::endl;
-		bool result3 = m4->loadFromFile(".\\fence.obj");
-
-		mr3 = new ModelRenderer();
-
-		mr3->init();
-
-		mr3->setPos(2.0f, 2.0f, -20.0f);
-
-		mr3->setScale(2.0f, 2.0f, 2.0f);
-
-
+		//std::cout << "Attempting to load model from path: .\\cherrytree.obj" << std::endl;
+		//bool result = m1->loadFromFile(".\\cherrytree.obj");
+		//
 		//mr = new ModelRenderer();
 
 		//mr->init();
 
 		//mr->setPos(0.0f, -5.0f, -20.0f);
+
+		//m2 = new Model();
+
+		//std::cout << "Attempting to load model from path: .\\monkey.obj" << std::endl;
+		//bool result1 = m2->loadFromFile(".\\monkey.obj");
 
 		//mr1 = new ModelRenderer();
 
@@ -151,17 +114,31 @@ namespace GE {
 
 		//mr1->setPos(-5.0f, -5.0f, -20.0f);
 
-		//mr2 = new ModelRenderer();
+		m3 = new Model();
 
-		//mr2->init();
+		std::cout << "Attempting to load model from path: .\\space_frigate_6.obj" << std::endl;
+		bool result2 = m3->loadFromFile(".\\space_frigate_6.obj");
 
-		//mr2->setPos(-3.0f, 2.0f, -2.0f);
+		tex = new Texture(".\\space_frigate_6_color.jpg");
+
+		mr2 = new ModelRenderer();
+
+		mr2->init();
+
+		mr2->setPos(0.0f, 0.0f, -20.0f);
+		mr2->setScale(0.2f, 0.2f, 0.2f);
+		mr2->setTexture(tex);
+
+		//m4 = new Model();
+
+		//std::cout << "Attempting to load model from path: .\\fence.obj" << std::endl;
+		//bool result3 = m4->loadFromFile(".\\fence.obj");
 
 		//mr3 = new ModelRenderer();
 
 		//mr3->init();
 
-		//mr3->setPos(2.0f, 2.0f, -20.0f);
+		//mr3->setPos(2.0f, 0.0f, -20.0f);
 
 		//mr3->setScale(2.0f, 2.0f, 2.0f);
 
@@ -193,7 +170,7 @@ namespace GE {
 	// Does nothing for this example
 	void GameEngine::update() {
 		
-		mr->setRotation(0.0f, mr->getRotY() + 2.5f, 0.0f);
+		mr2->setRotation(0.0f, mr2->getRotY() + 2.5f, 0.0f);
 
 	}
 
@@ -202,12 +179,13 @@ namespace GE {
 	void GameEngine::draw() {
 
 		glClearColor(0.392f, 0.584, 0.929, 1.0f);
-		glClear(GL_COLOR_BUFFER_BIT);
+		glEnable(GL_DEPTH_TEST);
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-		mr->draw(cam, m1);
-		mr1->draw(cam, m2);
+		//mr->draw(cam, m1);
+		//mr1->draw(cam, m2);
 		mr2->draw(cam, m3);
-		mr3->draw(cam, m4);
+		//mr3->draw(cam, m4);
 
 		SDL_GL_SwapWindow(window);
 
