@@ -129,6 +129,8 @@ namespace GE {
 		mr2->setScale(0.2f, 0.2f, 0.2f);
 		mr2->setTexture(tex);
 
+		skybox = new SkyboxRenderer("front.jpg", "back.jpg", "right.jpg", "left.jpg", "top.jpg", "bottom.jpg");
+
 		//m4 = new Model();
 
 		//std::cout << "Attempting to load model from path: .\\fence.obj" << std::endl;
@@ -182,6 +184,8 @@ namespace GE {
 		glEnable(GL_DEPTH_TEST);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
+		skybox->draw(cam);
+
 		//mr->draw(cam, m1);
 		//mr1->draw(cam, m2);
 		mr2->draw(cam, m3);
@@ -196,6 +200,12 @@ namespace GE {
 	// Will need to modify when we create additional objects
 	void GameEngine::shutdown() {
 
+
+		mr2->destroy();
+
+		skybox->destroy();
+
+		delete skybox;
 		delete m1;
 		delete m2;
 		delete m3;

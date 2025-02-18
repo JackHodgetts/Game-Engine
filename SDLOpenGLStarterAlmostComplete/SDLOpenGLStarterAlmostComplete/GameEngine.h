@@ -7,6 +7,7 @@
 //#include "TriangleRenderer.h"
 #include "Model.h"
 #include "ModelRenderer.h"
+#include "SkyboxRenderer.h"
 
 namespace GE {
 
@@ -47,6 +48,8 @@ namespace GE {
 		ModelRenderer* mr3;
 
 		Texture* tex;
+
+		SkyboxRenderer* skybox;
 
 		//TriangleRenderer* triangle;
 	};
