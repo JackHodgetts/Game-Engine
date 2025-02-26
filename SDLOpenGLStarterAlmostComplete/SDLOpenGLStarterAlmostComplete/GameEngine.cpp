@@ -92,6 +92,25 @@ namespace GE {
 			glm::vec3(0.0f, 1.0f, 0.0f),
 			45.0f, 640.0f / 480.0f, 0.1f, 100.0f);
 
+		terrain = new Terrain();
+
+		std::cout << "Attempting to load model from path: .\\terrain-texture.png" << std::endl;
+		terrainTexture = new Texture(".\\terrain-texture.png");
+
+		if (!terrainTexture) {
+			std::cerr << "Failed to load terrain texture!" << std::endl;
+		}
+		else {
+			std::cout << "Terrain texture loaded successfully." << std::endl;
+		}
+
+
+		mrTerrain = new ModelRenderer();
+		mrTerrain->init();
+		mrTerrain->setTexture(terrainTexture);
+
+		std::cout << "Terrain ModelRenderer initialized." << std::endl;
+
 		//m1 = new Model();
 
 		//std::cout << "Attempting to load model from path: .\\cherrytree.obj" << std::endl;
@@ -129,7 +148,7 @@ namespace GE {
 		mr2->setScale(0.2f, 0.2f, 0.2f);
 		mr2->setTexture(tex);
 
-		skybox = new SkyboxRenderer("front.jpg", "back.jpg", "right.jpg", "left.jpg", "top.jpg", "bottom.jpg");
+		//skybox = new SkyboxRenderer("front.jpg", "back.jpg", "right.jpg", "left.jpg", "top.jpg", "bottom.jpg");
 
 		//m4 = new Model();
 
@@ -184,11 +203,17 @@ namespace GE {
 		glEnable(GL_DEPTH_TEST);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-		skybox->draw(cam);
+		//skybox->draw(cam);
+
+		mrTerrain->draw(cam, terrain);
+
+		if (!terrain) {
+			std::cerr << "Error: Terrain object is null!" << std::endl;
+		}
 
 		//mr->draw(cam, m1);
 		//mr1->draw(cam, m2);
-		mr2->draw(cam, m3);
+		//mr2->draw(cam, m3);
 		//mr3->draw(cam, m4);
 
 		SDL_GL_SwapWindow(window);
@@ -204,6 +229,8 @@ namespace GE {
 		mr2->destroy();
 
 		skybox->destroy();
+
+		mrTerrain->destroy();
 
 		delete skybox;
 		delete m1;

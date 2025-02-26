@@ -227,10 +227,10 @@ namespace GE {
 
 	void SkyboxRenderer::destroy() {
 
-		glDeleteProgram(skyboxProgramId);
+		////glDeleteProgram(skyboxProgramId);
 
-		glDeleteBuffers(1, &vboSkybox);
+		//glDeleteBuffers(1, &vboSkybox);
 
-		glDeleteTextures(1, &skyboxCubeMapName);
+		//glDeleteTextures(1, &skyboxCubeMapName);
 	}
 }

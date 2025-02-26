@@ -8,6 +8,7 @@
 #include "Model.h"
 #include "ModelRenderer.h"
 #include "SkyboxRenderer.h"
+#include "Terrain.h"
 
 namespace GE {
 
@@ -46,6 +47,11 @@ namespace GE {
 		ModelRenderer* mr1;
 		ModelRenderer* mr2;
 		ModelRenderer* mr3;
+
+		//Terrain
+		Terrain* terrain;
+		Texture* terrainTexture;
+		ModelRenderer* mrTerrain;
 
 		Texture* tex;
 

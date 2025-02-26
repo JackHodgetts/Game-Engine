@@ -152,7 +152,7 @@ namespace GE {
 	{
 	}
 
-	void ModelRenderer::draw(Camera* cam, Model* model)
+	void ModelRenderer::draw(Camera* cam, Terrain* terrain)
 	{
 		//std::cout << "Drawing model with " << model->getNumVertices() << " vertices." << std::endl;
 
@@ -175,7 +175,7 @@ namespace GE {
 		glUniformMatrix4fv(viewUniformId, 1, GL_FALSE, glm::value_ptr(viewMat));
 		glUniformMatrix4fv(projectionUniformId, 1, GL_FALSE, glm::value_ptr(projectionMat));
 
-		glBindBuffer(GL_ARRAY_BUFFER, model->getVertices());
+		glBindBuffer(GL_ARRAY_BUFFER, terrain->getVertices());
 
 		glEnableVertexAttribArray(vertexLocation);
 
@@ -189,7 +189,7 @@ namespace GE {
 		glUniform1i(samplerId, 0);
 		glBindTexture(GL_TEXTURE_2D, tex->getTextureName());
 
-		glDrawArrays(GL_TRIANGLES, 0, model->getNumVertices());
+		glDrawArrays(GL_TRIANGLES, 0, terrain->getVertices());
 
 		glDisableVertexAttribArray(vertexLocation);
 
@@ -207,6 +207,62 @@ namespace GE {
 		//std::cout << "Model Rotation: (" << rot_x << ", " << rot_y << ", " << rot_z << ")\n";
 		//std::cout << "Model Scale: (" << scale_x << ", " << scale_y << ", " << scale_z << ")\n";
 	}
+
+	//void ModelRenderer::draw(Camera* cam, Model* model)
+	//{
+	//	//std::cout << "Drawing model with " << model->getNumVertices() << " vertices." << std::endl;
+
+	//	glEnable(GL_CULL_FACE);
+
+	//	glm::mat4 transformationMat = glm::mat4(1.0f);
+
+	//	transformationMat = glm::translate(transformationMat, glm::vec3(pos_x, pos_y, pos_z));
+	//	transformationMat = glm::rotate(transformationMat, glm::radians(rot_x), glm::vec3(1.0f, 0.0f, 0.0f));
+	//	transformationMat = glm::rotate(transformationMat, glm::radians(rot_y), glm::vec3(0.0f, 1.0f, 0.0f));
+	//	transformationMat = glm::rotate(transformationMat, glm::radians(rot_z), glm::vec3(0.0f, 0.0f, 1.0f));
+	//	transformationMat = glm::scale(transformationMat, glm::vec3(scale_x, scale_y, scale_z));
+
+	//	glm::mat4 viewMat = cam->getViewMatrix();
+	//	glm::mat4 projectionMat = cam->getProjectionMatrix();
+
+	//	glUseProgram(programId);
+
+	//	glUniformMatrix4fv(transformUniformId, 1, GL_FALSE, glm::value_ptr(transformationMat));
+	//	glUniformMatrix4fv(viewUniformId, 1, GL_FALSE, glm::value_ptr(viewMat));
+	//	glUniformMatrix4fv(projectionUniformId, 1, GL_FALSE, glm::value_ptr(projectionMat));
+
+	//	glBindBuffer(GL_ARRAY_BUFFER, model->getVertices());
+
+	//	glEnableVertexAttribArray(vertexLocation);
+
+	//	glVertexAttribPointer(vertexLocation, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, x));
+
+	//	glEnableVertexAttribArray(vertexUVLocation);
+
+	//	glVertexAttribPointer(vertexUVLocation, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, u));
+
+	//	glActiveTexture(GL_TEXTURE);
+	//	glUniform1i(samplerId, 0);
+	//	glBindTexture(GL_TEXTURE_2D, tex->getTextureName());
+
+	//	glDrawArrays(GL_TRIANGLES, 0, model->getNumVertices());
+
+	//	glDisableVertexAttribArray(vertexLocation);
+
+	//	glDisableVertexAttribArray(vertexUVLocation);
+
+	//	glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+	//	glUseProgram(0);
+
+	//	glDisable(GL_CULL_FACE);
+
+	//	//std::cout << "Model drawn successfully." << std::endl;
+
+	//	//std::cout << "Model Position: (" << pos_x << ", " << pos_y << ", " << pos_z << ")\n";
+	//	//std::cout << "Model Rotation: (" << rot_x << ", " << rot_y << ", " << rot_z << ")\n";
+	//	//std::cout << "Model Scale: (" << scale_x << ", " << scale_y << ", " << scale_z << ")\n";
+	//}
 
 	void ModelRenderer::destroy()
 	{
