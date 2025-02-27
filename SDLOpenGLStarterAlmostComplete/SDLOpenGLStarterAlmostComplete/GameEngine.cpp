@@ -87,10 +87,10 @@ namespace GE {
 			return false;
 		}
 
-		cam = new Camera(glm::vec3(0.0f, 0.0f, 5.0f),
+		cam = new Camera(glm::vec3(0.0f, 50.0f, 150.0f),
 			glm::vec3(0.0f, 0.0f, 0.0f),
 			glm::vec3(0.0f, 1.0f, 0.0f),
-			45.0f, 640.0f / 480.0f, 0.1f, 100.0f);
+			45.0f, 640.0f / 480.0f, 0.1f, 1000.0f);
 
 		terrain = new Terrain();
 
@@ -213,7 +213,7 @@ namespace GE {
 
 		//mr->draw(cam, m1);
 		//mr1->draw(cam, m2);
-		//mr2->draw(cam, m3);
+		mr2->draw(cam, m3);
 		//mr3->draw(cam, m4);
 
 		SDL_GL_SwapWindow(window);

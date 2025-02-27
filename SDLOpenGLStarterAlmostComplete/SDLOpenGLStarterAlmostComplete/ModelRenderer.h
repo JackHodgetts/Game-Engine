@@ -19,6 +19,8 @@ namespace GE
 
 		void update();
 
+		void draw(Camera* cam, Model* model);
+
 		void draw(Camera* cam, Terrain* terrain);
 
 		void destroy();
