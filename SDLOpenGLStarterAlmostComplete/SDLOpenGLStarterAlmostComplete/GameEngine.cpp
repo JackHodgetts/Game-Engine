@@ -94,8 +94,8 @@ namespace GE {
 
 		terrain = new Terrain();
 
-		std::cout << "Attempting to load model from path: .\\terrain-texture.png" << std::endl;
-		terrainTexture = new Texture(".\\terrain-texture.png");
+		std::cout << "Attempting to load model from path: .//assets/terrain-texture.png" << std::endl;
+		terrainTexture = new Texture(".//assets/terrain-texture.png");
 
 		if (!terrainTexture) {
 			std::cerr << "Failed to load terrain texture!" << std::endl;
@@ -111,10 +111,18 @@ namespace GE {
 
 		std::cout << "Terrain ModelRenderer initialized." << std::endl;
 
+		skydome = new Skydome();
+
+		skydomeTexture = new Texture(".//assets/skydome.jpg");
+
+		mrSkydome = new ModelRenderer();
+		mrSkydome->init();
+		mrSkydome->setTexture(skydomeTexture);
+
 		//m1 = new Model();
 
-		//std::cout << "Attempting to load model from path: .\\cherrytree.obj" << std::endl;
-		//bool result = m1->loadFromFile(".\\cherrytree.obj");
+		//std::cout << "Attempting to load model from path: .\\assets\cherrytree.obj" << std::endl;
+		//bool result = m1->loadFromFile(".\\assets\cherrytree.obj");
 		//
 		//mr = new ModelRenderer();
 
@@ -124,8 +132,8 @@ namespace GE {
 
 		//m2 = new Model();
 
-		//std::cout << "Attempting to load model from path: .\\monkey.obj" << std::endl;
-		//bool result1 = m2->loadFromFile(".\\monkey.obj");
+		//std::cout << "Attempting to load model from path: .\\assets\monkey.obj" << std::endl;
+		//bool result1 = m2->loadFromFile(".\\assets\monkey.obj");
 
 		//mr1 = new ModelRenderer();
 
@@ -135,10 +143,10 @@ namespace GE {
 
 		m3 = new Model();
 
-		std::cout << "Attempting to load model from path: .\\space_frigate_6.obj" << std::endl;
-		bool result2 = m3->loadFromFile(".\\space_frigate_6.obj");
+		std::cout << "Attempting to load model from path: .//assets/space_frigate_6.obj" << std::endl;
+		bool result2 = m3->loadFromFile(".//assets/space_frigate_6.obj");
 
-		tex = new Texture(".\\space_frigate_6_color.jpg");
+		tex = new Texture(".//assets/space_frigate_6_color.jpg");
 
 		mr2 = new ModelRenderer();
 
@@ -148,12 +156,12 @@ namespace GE {
 		mr2->setScale(0.2f, 0.2f, 0.2f);
 		mr2->setTexture(tex);
 
-		//skybox = new SkyboxRenderer("front.jpg", "back.jpg", "right.jpg", "left.jpg", "top.jpg", "bottom.jpg");
+		//skybox = new SkyboxRenderer(".\\assets\front.jpg", ".\\assets\back.jpg", ".\\assets\right.jpg", ".\\assets\left.jpg", ".\\assets\top.jpg", ".\\assets\bottom.jpg");
 
 		//m4 = new Model();
 
-		//std::cout << "Attempting to load model from path: .\\fence.obj" << std::endl;
-		//bool result3 = m4->loadFromFile(".\\fence.obj");
+		//std::cout << "Attempting to load model from path: .\\assets\fence.obj" << std::endl;
+		//bool result3 = m4->loadFromFile(".\\assets\fence.obj");
 
 		//mr3 = new ModelRenderer();
 
@@ -204,6 +212,8 @@ namespace GE {
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
 		//skybox->draw(cam);
+
+		mrSkydome->draw(cam, skydome);
 
 		mrTerrain->draw(cam, terrain);
 

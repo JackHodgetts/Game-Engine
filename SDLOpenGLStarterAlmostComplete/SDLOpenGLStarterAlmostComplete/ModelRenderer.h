@@ -5,6 +5,7 @@
 #include "Model.h"
 #include "Texture.h"
 #include "Terrain.h"
+#include "Skydome.h"
 
 namespace GE 
 {
@@ -22,6 +23,8 @@ namespace GE
 		void draw(Camera* cam, Model* model);
 
 		void draw(Camera* cam, Terrain* terrain);
+
+		void draw(Camera* cam, Skydome* skydome);
 
 		void destroy();
 
