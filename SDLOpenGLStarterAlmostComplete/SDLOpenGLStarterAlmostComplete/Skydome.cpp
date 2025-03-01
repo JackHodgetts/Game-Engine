@@ -65,7 +65,7 @@ namespace GE {
 		// Calculate the vertical step between vertices
 		// based 90 degree * sphere percentage
 
-		float elevationStep = spherePercentage * PIDIV2 / vertResolution;
+		float elevationStep = (spherePercentage * PIDIV2) / vertResolution;
 
 		// Steps horizontally and vertically across uv range 0 to 1
 
@@ -79,7 +79,7 @@ namespace GE {
 		// 2. Determine the vertices horizontally for each elevation
 		// from the top to bottom.
 
-		for (int vert = 0; vert < vertResolution + 1; vert++) {
+		for (int vert = 0; vert < vertResolution; vert++) {
 
 			// Calculate horizontal length for elevation, 0 at top to radius at 0 degrees
 			float length = radius * cos(elevation);
@@ -92,7 +92,7 @@ namespace GE {
 
 			// Calculate horizontal vertices for elevation
 
-			for (int horzin = 0; horzin < horizResolution; horzin++) {
+			for (int horzin = 0; horzin <= horizResolution; horzin++) {
 
 				// Calculate xz position of vertex based on length
 				// and angle horizontally
@@ -108,6 +108,8 @@ namespace GE {
 				angle += azimuthStep;
 
 				u += uStep;
+
+				std::cout << "Vertex count: " << vertices.size() << std::endl;
 				
 			}
 
@@ -129,7 +131,7 @@ namespace GE {
 		//                                                 | // |
 		//  (offset + (horizResolution + 1) + horiz + 1)   .   -. (offset + horizResolution + (horiz + 1))
 
-		for (int vert = 0; vert < vertResolution + 1; vert++) {
+		for (int vert = 0; vert < vertResolution; vert++) {
 			int offset = vert * (horizResolution + 1);
 			for (int horzin = 0; horzin < horizResolution; horzin++) {
 
@@ -142,6 +144,8 @@ namespace GE {
 				indices.push_back(offset + (horizResolution + 1) + (horzin + 1));
 				indices.push_back(offset + horzin + 1);
 				indices.push_back(offset + horzin);
+
+				std::cout << "Index count: " << indices.size() << std::endl;
 			}
 		}
 
@@ -159,6 +163,10 @@ namespace GE {
 		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo);
 		glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), indices.data(), GL_STATIC_DRAW);
 		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
+
+		if (vbo == 0 || ibo == 0) {
+			std::cerr << "Error: VBO or IBO creation failed!" << std::endl;
+		}
 
 
 		// 6. Store the number of indices as need this for rendering

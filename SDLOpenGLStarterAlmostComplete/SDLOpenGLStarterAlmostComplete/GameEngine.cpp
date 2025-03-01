@@ -111,13 +111,13 @@ namespace GE {
 
 		std::cout << "Terrain ModelRenderer initialized." << std::endl;
 
-		skydome = new Skydome();
+		//skydome = new Skydome();
 
-		skydomeTexture = new Texture(".//assets/skydome.jpg");
+		//skydomeTexture = new Texture(".//assets/skydome.jpg");
 
-		mrSkydome = new ModelRenderer();
-		mrSkydome->init();
-		mrSkydome->setTexture(skydomeTexture);
+		//mrSkydome = new ModelRenderer();
+		//mrSkydome->init();
+		//mrSkydome->setTexture(skydomeTexture);
 
 		//m1 = new Model();
 
@@ -156,7 +156,7 @@ namespace GE {
 		mr2->setScale(0.2f, 0.2f, 0.2f);
 		mr2->setTexture(tex);
 
-		//skybox = new SkyboxRenderer(".\\assets\front.jpg", ".\\assets\back.jpg", ".\\assets\right.jpg", ".\\assets\left.jpg", ".\\assets\top.jpg", ".\\assets\bottom.jpg");
+		skybox = new SkyboxRenderer(".//assets/front.jpg", ".//assets/back.jpg", ".//assets/right.jpg", ".//assets/left.jpg", ".//assets/top.jpg", ".//assets/bottom.jpg");
 
 		//m4 = new Model();
 
@@ -211,9 +211,9 @@ namespace GE {
 		glEnable(GL_DEPTH_TEST);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-		//skybox->draw(cam);
+		skybox->draw(cam);
 
-		mrSkydome->draw(cam, skydome);
+		/*mrSkydome->draw(cam, skydome);*/
 
 		mrTerrain->draw(cam, terrain);
 
