@@ -111,50 +111,35 @@ namespace GE {
 
 		std::cout << "Terrain ModelRenderer initialized." << std::endl;
 
-		//skydome = new Skydome();
-
-		//skydomeTexture = new Texture(".//assets/skydome.jpg");
-
-		//mrSkydome = new ModelRenderer();
-		//mrSkydome->init();
-		//mrSkydome->setTexture(skydomeTexture);
-
-		//m1 = new Model();
-
-		//std::cout << "Attempting to load model from path: .\\assets\cherrytree.obj" << std::endl;
-		//bool result = m1->loadFromFile(".\\assets\cherrytree.obj");
-		//
-		//mr = new ModelRenderer();
-
-		//mr->init();
-
-		//mr->setPos(0.0f, -5.0f, -20.0f);
-
-		//m2 = new Model();
-
-		//std::cout << "Attempting to load model from path: .\\assets\monkey.obj" << std::endl;
-		//bool result1 = m2->loadFromFile(".\\assets\monkey.obj");
-
-		//mr1 = new ModelRenderer();
-
-		//mr1->init();
-
-		//mr1->setPos(-5.0f, -5.0f, -20.0f);
-
-		m3 = new Model();
+		shipM = new Model();
 
 		std::cout << "Attempting to load model from path: .//assets/space_frigate_6.obj" << std::endl;
-		bool result2 = m3->loadFromFile(".//assets/space_frigate_6.obj");
+		bool result2 = shipM->loadFromFile(".//assets/space_frigate_6.obj");
 
-		tex = new Texture(".//assets/space_frigate_6_color.jpg");
+		shipTex = new Texture(".//assets/space_frigate_6_color.jpg");
 
-		mr2 = new ModelRenderer();
+		shipMr = new ModelRenderer();
 
-		mr2->init();
+		shipMr->init();
 
-		mr2->setPos(0.0f, 0.0f, -20.0f);
-		mr2->setScale(0.2f, 0.2f, 0.2f);
-		mr2->setTexture(tex);
+		shipMr->setPos(0.0f, 0.0f, -20.0f);
+		shipMr->setScale(0.2f, 0.2f, 0.2f);
+		shipMr->setTexture(shipTex);
+
+		fenceM = new Model();
+
+		std::cout << "Attempting to laod model from path: .//assets/fence.obj" << std::endl;
+		bool result3 = fenceM->loadFromFile(".//assets/fence.obj");
+
+		fenceTex = new Texture(".//assets/WoodPlanks.png");
+
+		fenceMr = new ModelRenderer();
+
+		fenceMr->init();
+
+		fenceMr->setPos(0.0f, 5.0f, -20.0f);
+		fenceMr->setScale(1.0f, 1.0f, 1.0f);
+		fenceMr->setTexture(fenceTex);
 
 		skybox = new SkyboxRenderer(".//assets/front.jpg", ".//assets/back.jpg", ".//assets/right.jpg", ".//assets/left.jpg", ".//assets/top.jpg", ".//assets/bottom.jpg");
 
@@ -170,19 +155,6 @@ namespace GE {
 		bbr = new BillboardRenderer();
 
 		bbr->init();
-
-		//m4 = new Model();
-
-		//std::cout << "Attempting to load model from path: .\\assets\fence.obj" << std::endl;
-		//bool result3 = m4->loadFromFile(".\\assets\fence.obj");
-
-		//mr3 = new ModelRenderer();
-
-		//mr3->init();
-
-		//mr3->setPos(2.0f, 0.0f, -20.0f);
-
-		//mr3->setScale(2.0f, 2.0f, 2.0f);
 
 
 		// Got this far then must have been successful setting up SDL and OpenGL
@@ -294,7 +266,7 @@ namespace GE {
 	// Does nothing for this example
 	void GameEngine::update() {
 		
-		mr2->setRotation(0.0f, mr2->getRotY() + 2.5f, 0.0f);
+		shipMr->setRotation(0.0f, shipMr->getRotY() + 2.5f, 0.0f);
 
 	}
 
@@ -308,18 +280,14 @@ namespace GE {
 
 		skybox->draw(cam);
 
-		/*mrSkydome->draw(cam, skydome);*/
-
 		mrTerrain->draw(cam, terrain);
 
 		if (!terrain) {
 			std::cerr << "Error: Terrain object is null!" << std::endl;
 		}
 
-		//mr->draw(cam, m1);
-		//mr1->draw(cam, m2);
-		mr2->draw(cam, m3);
-		//mr3->draw(cam, m4);
+		shipMr->draw(cam, shipM);
+		fenceMr->draw(cam, fenceM);
 
 		bbr->draw(bb, cam);
 
@@ -333,21 +301,20 @@ namespace GE {
 	void GameEngine::shutdown() {
 
 
-		mr2->destroy();
+		shipMr->destroy();
+		fenceMr->destroy();
 
 		skybox->destroy();
 
 		mrTerrain->destroy();
 
+		delete shipM;
+		delete shipMr;
+
+		delete fenceM;
+		delete fenceMr;
+
 		delete skybox;
-		delete m1;
-		delete m2;
-		delete m3;
-		delete m4;
-		delete mr;
-		delete mr1;
-		delete mr2;
-		delete mr3;
 
 		delete bbr;
 		delete bb;

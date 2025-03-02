@@ -32,13 +32,13 @@ namespace GE {
 		// Extra methods
 		void setwindowtitle(const char*);
 		bool fullscreen = false;
-		//int w, h;
+		int w, h;
 		int windowflags;
 
 	private:
 		// Private data
 		
-		int w, h;
+		//int w, h;
 
 		// SDL window object to represent the frame
 		SDL_Window* window;
@@ -48,14 +48,13 @@ namespace GE {
 
 		Camera* cam;
 
-		Model* m1;
-		Model* m2;
-		Model* m3;
-		Model* m4;
-		ModelRenderer* mr;
-		ModelRenderer* mr1;
-		ModelRenderer* mr2;
-		ModelRenderer* mr3;
+		//Models
+		Model* shipM;
+		Model* fenceM;
+
+		//Model Renderers
+		ModelRenderer* shipMr;
+		ModelRenderer* fenceMr;
 
 		//Terrain
 		Terrain* terrain;
@@ -67,7 +66,9 @@ namespace GE {
 		Texture* skydomeTexture;
 		ModelRenderer* mrSkydome;
 
-		Texture* tex;
+		//Textures
+		Texture* shipTex;
+		Texture* fenceTex;
 
 		SkyboxRenderer* skybox;
 

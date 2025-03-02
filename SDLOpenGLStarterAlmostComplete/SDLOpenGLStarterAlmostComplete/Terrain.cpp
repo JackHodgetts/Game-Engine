@@ -64,10 +64,6 @@ namespace GE {
 		// 7. These loops create the vertices for the terrain
 		// Size of terrain is based on heightmap resolution width and height
 
-		for (int i = 0; i < 10; i++) { // Print first 10 pixel values
-			std::cout << "Pixel " << i << ": " << (int)imageData[i * channels] << std::endl;
-		}
-
 		float x, y, z, u, v;
 		for (int row = 0; row < height; row++) {
 
@@ -131,8 +127,6 @@ namespace GE {
 		if (ibo == 0) {
 			std::cerr << "Error: Failed to generate IBO!" << std::endl;
 		}
-
-		std::cout << "VBO: " << vbo << ", IBO: " << ibo << ", Index Count: " << indexCount << std::endl;
 
 		// 11. Store the number of indices as need this for rendering
 		// the terrain
