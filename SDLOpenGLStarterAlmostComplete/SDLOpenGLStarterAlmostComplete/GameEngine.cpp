@@ -87,7 +87,7 @@ namespace GE {
 			return false;
 		}
 
-		cam = new Camera(glm::vec3(0.0f, 50.0f, 150.0f),
+		cam = new Camera(glm::vec3(0.0f, 0.0f, 5.0f),
 			glm::vec3(0.0f, 0.0f, 0.0f),
 			glm::vec3(0.0f, 1.0f, 0.0f),
 			45.0f, 640.0f / 480.0f, 0.1f, 1000.0f);
@@ -158,6 +158,19 @@ namespace GE {
 
 		skybox = new SkyboxRenderer(".//assets/front.jpg", ".//assets/back.jpg", ".//assets/right.jpg", ".//assets/left.jpg", ".//assets/top.jpg", ".//assets/bottom.jpg");
 
+		bbTex = new Texture(".//assets/tree.png");
+
+		bb = new Billboard(bbTex);
+
+		bb->setScaleX(10.f);
+		bb->setScaleY(10.f);
+
+		bb->setZ(-10.0f);
+
+		bbr = new BillboardRenderer();
+
+		bbr->init();
+
 		//m4 = new Model();
 
 		//std::cout << "Attempting to load model from path: .\\assets\fence.obj" << std::endl;
@@ -195,6 +208,88 @@ namespace GE {
 		return true;
 	}
 
+	void GameEngine::processInput() {
+
+		const float camSpeed = 0.2f;
+		const float mouseSens = 0.1f;
+
+		int mouse_x, mouse_y;
+		SDL_GetMouseState(&mouse_x, &mouse_y);
+
+		int diffx = mouse_x - (w / 2);
+		int diffy = (h / 2) - mouse_y;
+
+		cam->setYaw(cam->getYaw() + diffx * mouseSens);
+		cam->setPitch(cam->getPitch() + diffy * mouseSens);
+
+		SDL_WarpMouseInWindow(window, w / 2, h / 2);
+
+		glm::vec3 direction;
+		direction.x = cos(glm::radians(cam->getYaw())) * cos(glm::radians(cam->getPitch()));
+		direction.y = sin(glm::radians(cam->getPitch()));
+		direction.z = sin(glm::radians(cam->getYaw())) * cos(glm::radians(cam->getPitch()));
+		cam->setTarget(glm::normalize(direction));
+
+		bool keyStates[4] = { 0, 0, 0, 0 };
+
+		int UP = 0, DOWN = 1, LEFT = 2, RIGHT = 3;
+
+		SDL_Event e;
+		while (SDL_PollEvent(&e)) {
+			if (e.type == SDL_KEYDOWN) {
+				switch (e.key.keysym.scancode) {
+				case SDL_SCANCODE_UP:
+					keyStates[UP] = true;
+					break;
+				case SDL_SCANCODE_DOWN:
+					keyStates[DOWN] = true;
+					break;
+				case SDL_SCANCODE_LEFT:
+					keyStates[LEFT] = true;
+					break;
+				case SDL_SCANCODE_RIGHT:
+					keyStates[RIGHT] = true;
+					break;
+				}
+			}
+
+			if (e.type == SDL_KEYUP) {
+				switch (e.key.keysym.scancode) {
+				case SDL_SCANCODE_UP:
+					keyStates[UP] = false;
+					break;
+				case SDL_SCANCODE_DOWN:
+					keyStates[DOWN] = false;
+					break;
+				case SDL_SCANCODE_LEFT:
+					keyStates[LEFT] = false;
+					break;
+				case SDL_SCANCODE_RIGHT:
+					keyStates[RIGHT] = false;
+					break;
+				}
+			}
+		}
+
+		if (keyStates[UP]) {
+			cam->setPos(cam->getPos() + cam->getTarget() * camSpeed);
+		}
+
+		if (keyStates[DOWN]) {
+			cam->setPos(cam->getPos() - cam->getTarget() * camSpeed);
+		}
+
+		if (keyStates[LEFT]) {
+			cam->setPos(cam->getPos() - glm::normalize(glm::cross(cam->getTarget(), cam->getUpDir())) * camSpeed);
+		}
+
+		if (keyStates[RIGHT]) {
+			cam->setPos(cam->getPos() + glm::normalize(glm::cross(cam->getTarget(), cam->getUpDir())) * camSpeed);
+		}
+
+		cam->updateCamMatrices();
+	}
+
 	// Update method which updates the game logic
 	// Does nothing for this example
 	void GameEngine::update() {
@@ -226,6 +321,8 @@ namespace GE {
 		mr2->draw(cam, m3);
 		//mr3->draw(cam, m4);
 
+		bbr->draw(bb, cam);
+
 		SDL_GL_SwapWindow(window);
 
 
@@ -251,6 +348,10 @@ namespace GE {
 		delete mr1;
 		delete mr2;
 		delete mr3;
+
+		delete bbr;
+		delete bb;
+		delete bbTex;
 
 		SDL_DestroyWindow(window);
 

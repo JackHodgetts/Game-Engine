@@ -1,6 +1,7 @@
 #pragma once
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+#include <SDL.h>
 
 namespace GE {
 	class Camera {
@@ -17,6 +18,14 @@ namespace GE {
 			farClip = far;
 
 			updateCamMatrices();
+
+			SDL_Window* window = SDL_GL_GetCurrentWindow();
+
+			int w, h;
+
+			SDL_GetWindowSize(window, &w, &h);
+
+			SDL_WarpMouseInWindow(SDL_GL_GetCurrentWindow(), w / 2, h / 2);
 		}
 
 		~Camera() {
@@ -47,6 +56,15 @@ namespace GE {
 			return up;
 		}
 
+		//Get pitch and yaw
+		float getPitch() {
+			return pitch;
+		}
+
+		float getYaw() {
+			return yaw;
+		}
+
 		// Return the camera's view matrix.  Used by draw
 		// method to send view matrix to vertex shader
 		glm::mat4 getViewMatrix() const {
@@ -62,6 +80,7 @@ namespace GE {
 
 		// Mutator methods
 		// Set position
+
 		void setPosX(float newX) {
 			pos = glm::vec3(newX, pos.y, pos.z);
 
@@ -81,10 +100,13 @@ namespace GE {
 		}
 
 		// Set position for all axes in one method
-		void setPos(float newX, float newY, float newZ) {
-			pos = glm::vec3(newX, newY, newZ);
-
+		void setPos(glm::vec3 newPos) {
+			pos = newPos;
 			updateCamMatrices();
+		}
+
+		glm::vec3 getPos() const {
+			return pos;
 		}
 
 		// Set new target
@@ -99,6 +121,21 @@ namespace GE {
 			up = newUp;
 
 			updateCamMatrices();
+		}
+
+		void setPitch(float newPitch) {
+			pitch = newPitch;
+
+			if (pitch > 70.0f) {
+				pitch = 70.0f;
+			}
+			if (pitch < -70.0f) {
+				pitch = -70.0f;
+			}
+		}
+
+		void setYaw(float newYaw) {
+			yaw = newYaw;
 		}
 
 		// Set the fov
@@ -130,7 +167,6 @@ namespace GE {
 			updateCamMatrices();
 		}
 
-	private:
 		// Update the camera matrices done in response to
 		// a member variable variable being updated
 		void updateCamMatrices() {
@@ -150,6 +186,10 @@ namespace GE {
 		float aspectR;
 		float nearClip;
 		float farClip;
+
+		//camera pitch and yaw values
+		float pitch = 0.0f;
+		float yaw = -90.0;
 
 		// View and projection matrices
 		glm::mat4 viewMat;

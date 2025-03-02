@@ -4,12 +4,13 @@
 #include <SDL.h>
 #include <SDL_opengl.h>
 #include "Camera.h"
-//#include "TriangleRenderer.h"
 #include "Model.h"
 #include "ModelRenderer.h"
 #include "SkyboxRenderer.h"
 #include "Terrain.h"
 #include "Skydome.h"
+#include "Billboard.h"
+#include "BillboardRenderer.h"
 
 namespace GE {
 
@@ -22,6 +23,7 @@ namespace GE {
 
 		bool init();			// Object initialisation
 		bool keep_running();	// Indicates if user has closed window and, hence, game
+		void processInput();	// Process Inputs
 		void update();			// This is where we update game logic
 		void draw();			// This is where a frame is rendered
 		void shutdown();		// This is called when the game is ending
@@ -29,9 +31,15 @@ namespace GE {
 
 		// Extra methods
 		void setwindowtitle(const char*);
+		bool fullscreen = false;
+		//int w, h;
+		int windowflags;
 
 	private:
 		// Private data
+		
+		int w, h;
+
 		// SDL window object to represent the frame
 		SDL_Window* window;
 
@@ -63,6 +71,11 @@ namespace GE {
 
 		SkyboxRenderer* skybox;
 
+		//Billboard Objects
+		Texture* bbTex;
+		Billboard* bb;
+		BillboardRenderer* bbr;
+
 		//TriangleRenderer* triangle;
 	};
 
@@ -70,7 +83,3 @@ namespace GE {
 	void display_info_message(const char*);
 
 }
-
-
-
-

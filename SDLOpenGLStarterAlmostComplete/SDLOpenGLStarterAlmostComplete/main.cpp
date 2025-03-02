@@ -25,6 +25,9 @@ int main() {
 		// Update game state
 		ge.update();
 
+		//Handle Inputs
+		ge.processInput();
+
 		// Draw
 		ge.draw();
 
