@@ -82,7 +82,8 @@ namespace GE {
 
 			}
 		}
-	
+		
+		std::cout << "Total vertices: " << vertices.size() << std::endl;
 
 		// 8. These loops create the indices for the index buffer
 		// See slides 16 and 17 in the lecture notes

@@ -84,8 +84,8 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
-    <IncludePath>..\glm-1.0.1-light;..\SDL2-2.26.2;..\glew-2.1.0;$(IncludePath)</IncludePath>
-    <LibraryPath>..\glew-2.1.0;..\SDL2-2.26.2;..\glm-1.0.1-light;$(LibraryPath)</LibraryPath>
+    <IncludePath>..\SDL2-2.26.2\include;..\glew-2.1.0\include;..\glm-1.0.1-light;..\assimp\include;..\SDL2_image-2.8.2\include;$(IncludePath)</IncludePath>
+    <LibraryPath>..\glew-2.1.0\lib\Release\x64;..\SDL2-2.26.2\lib\x64;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64);..\assimp\lib\x64;..\SDL2_image-2.8.2\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -142,6 +142,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>opengl32.lib;glew32.lib;SDL2.lib;SDL2main.lib;assimp-vc142-mtd.lib;SDL2_image.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>

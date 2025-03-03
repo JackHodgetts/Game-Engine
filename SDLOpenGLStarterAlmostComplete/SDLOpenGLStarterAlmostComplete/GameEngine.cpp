@@ -183,18 +183,18 @@ namespace GE {
 	void GameEngine::processInput() {
 
 		const float camSpeed = 0.2f;
-		const float mouseSens = 0.1f;
+		//const float mouseSens = 0.1f;
 
-		int mouse_x, mouse_y;
-		SDL_GetMouseState(&mouse_x, &mouse_y);
+		//int mouse_x, mouse_y;
+		//SDL_GetMouseState(&mouse_x, &mouse_y);
 
-		int diffx = mouse_x - (w / 2);
-		int diffy = (h / 2) - mouse_y;
+		//int diffx = mouse_x - (w / 2);
+		//int diffy = (h / 2) - mouse_y;
 
-		cam->setYaw(cam->getYaw() + diffx * mouseSens);
-		cam->setPitch(cam->getPitch() + diffy * mouseSens);
+		//cam->setYaw(cam->getYaw() + diffx * mouseSens);
+		//cam->setPitch(cam->getPitch() + diffy * mouseSens);
 
-		SDL_WarpMouseInWindow(window, w / 2, h / 2);
+		//SDL_WarpMouseInWindow(window, w / 2, h / 2);
 
 		glm::vec3 direction;
 		direction.x = cos(glm::radians(cam->getYaw())) * cos(glm::radians(cam->getPitch()));
