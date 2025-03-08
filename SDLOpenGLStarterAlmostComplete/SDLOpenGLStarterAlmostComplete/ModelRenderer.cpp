@@ -262,54 +262,6 @@ namespace GE {
 		//std::cout << "Model Scale: (" << scale_x << ", " << scale_y << ", " << scale_z << ")\n";
 	}
 
-	void ModelRenderer::draw(Camera* cam, Skydome* skydome)
-	{
-
-		glDisable(GL_DEPTH_TEST);
-
-		glm::mat4 transformationMat = glm::mat4(1.0f);
-
-		transformationMat = glm::translate(transformationMat, glm::vec3(cam->getPosX(), cam->getPosY(), cam->getPosZ()));
-		transformationMat = glm::rotate(transformationMat, glm::radians(rot_x), glm::vec3(1.0f, 0.0f, 0.0f));
-		transformationMat = glm::rotate(transformationMat, glm::radians(rot_y), glm::vec3(0.0f, 1.0f, 0.0f));
-		transformationMat = glm::rotate(transformationMat, glm::radians(rot_z), glm::vec3(0.0f, 0.0f, 1.0f));
-		transformationMat = glm::scale(transformationMat, glm::vec3(scale_x, scale_y, scale_z));
-
-		glm::mat4 viewMat = cam->getViewMatrix();
-		glm::mat4 projectionMat = cam->getProjectionMatrix();
-
-		glUseProgram(programId);
-
-		glUniformMatrix4fv(transformUniformId, 1, GL_FALSE, glm::value_ptr(transformationMat));
-		glUniformMatrix4fv(viewUniformId, 1, GL_FALSE, glm::value_ptr(viewMat));
-		glUniformMatrix4fv(projectionUniformId, 1, GL_FALSE, glm::value_ptr(projectionMat));
-
-		glBindBuffer(GL_ARRAY_BUFFER, skydome->getVertices());
-
-		glEnableVertexAttribArray(vertexLocation);
-
-		glVertexAttribPointer(vertexLocation, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, x));
-
-		glEnableVertexAttribArray(vertexUVLocation);
-
-		glVertexAttribPointer(vertexUVLocation, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, u));
-
-		glActiveTexture(GL_TEXTURE);
-		glUniform1i(samplerId, 0);
-		glBindTexture(GL_TEXTURE_2D, tex->getTextureName());
-
-		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, skydome->getIndices());
-
-		glDrawElements(GL_TRIANGLES, skydome->getIndexCount(), GL_UNSIGNED_INT, nullptr);
-
-		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
-
-		glUseProgram(0);
-
-		glEnable(GL_DEPTH_TEST);
-
-	}
-
 	void ModelRenderer::destroy()
 	{
 		std::cout << "Destroying ModelRenderer..." << std::endl;

@@ -24,8 +24,6 @@ namespace GE
 
 		void draw(Camera* cam, Terrain* terrain);
 
-		void draw(Camera* cam, Skydome* skydome);
-
 		void destroy();
 
 		float getPosX() {
@@ -108,5 +106,3 @@ namespace GE
 		Texture* tex;
 	};
 }
-
-
