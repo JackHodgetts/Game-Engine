@@ -105,6 +105,11 @@ namespace GE {
 			updateCamMatrices();
 		}
 
+		void setPos(float newX, float newY, float newZ) {
+			pos = glm::vec3(newX, newY, newZ);
+			updateCamMatrices();
+		}
+
 		glm::vec3 getPos() const {
 			return pos;
 		}
@@ -170,7 +175,7 @@ namespace GE {
 		// Update the camera matrices done in response to
 		// a member variable variable being updated
 		void updateCamMatrices() {
-			viewMat = glm::lookAt(pos, target, up);
+			viewMat = glm::lookAt(pos, pos + target, up);
 			projectionMat = glm::perspective(glm::radians(fovy), aspectR, nearClip, farClip);
 		}
 
