@@ -221,13 +221,25 @@ namespace GE {
 				case SDL_SCANCODE_UP:
 					keyStates[UP] = true;
 					break;
+				case SDL_SCANCODE_W:
+					keyStates[UP] = true;
+					break;
 				case SDL_SCANCODE_DOWN:
+					keyStates[DOWN] = true;
+					break;
+				case SDL_SCANCODE_S:
 					keyStates[DOWN] = true;
 					break;
 				case SDL_SCANCODE_LEFT:
 					keyStates[LEFT] = true;
 					break;
+				case SDL_SCANCODE_A:
+					keyStates[LEFT] = true;
+					break;
 				case SDL_SCANCODE_RIGHT:
+					keyStates[RIGHT] = true;
+					break;
+				case SDL_SCANCODE_D:
 					keyStates[RIGHT] = true;
 					break;
 				}
@@ -238,13 +250,25 @@ namespace GE {
 				case SDL_SCANCODE_UP:
 					keyStates[UP] = false;
 					break;
+				case SDL_SCANCODE_W:
+					keyStates[UP] = false;
+					break;
 				case SDL_SCANCODE_DOWN:
+					keyStates[DOWN] = false;
+					break;
+				case SDL_SCANCODE_S:
 					keyStates[DOWN] = false;
 					break;
 				case SDL_SCANCODE_LEFT:
 					keyStates[LEFT] = false;
 					break;
+				case SDL_SCANCODE_A:
+					keyStates[LEFT] = false;
+					break;
 				case SDL_SCANCODE_RIGHT:
+					keyStates[RIGHT] = false;
+					break;
+				case SDL_SCANCODE_D:
 					keyStates[RIGHT] = false;
 					break;
 				}
