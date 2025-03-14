@@ -5,6 +5,14 @@ namespace GE {
 
 	GameEngine::GameEngine() {
 
+		w = 640.0f;
+		h = 480.0f;
+	}
+
+	GameEngine::GameEngine(int _w, int _h) {
+
+		w = _w;
+		h = _h;
 	}
 
 	GameEngine::~GameEngine()
@@ -34,7 +42,7 @@ namespace GE {
 
 		// Create the window and frame features
 		// In this case window has a fixed size and prepares window for OpenGL to render into
-		window = SDL_CreateWindow("SDL OpenGL", 50, 50, 640, 480, SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN);
+		window = SDL_CreateWindow("SDL OpenGL", 50, 50, w, h, SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN);
 
 		// Check window was created
 		if (window == nullptr) {
@@ -90,7 +98,7 @@ namespace GE {
 		cam = new Camera(glm::vec3(0.0f, 0.0f, 5.0f),
 			glm::vec3(0.0f, 0.0f, 0.0f),
 			glm::vec3(0.0f, 1.0f, 0.0f),
-			45.0f, 640.0f / 480.0f, 0.1f, 1000.0f);
+			45.0f, w / h, 0.1f, 1000.0f);
 
 		terrain = new Terrain();
 
@@ -183,18 +191,18 @@ namespace GE {
 	void GameEngine::processInput() {
 
 		const float camSpeed = 0.2f;
-		//const float mouseSens = 0.1f;
+		const float mouseSens = 0.1f;
 
-		//int mouse_x, mouse_y;
-		//SDL_GetMouseState(&mouse_x, &mouse_y);
+		int mouse_x, mouse_y;
+		SDL_GetMouseState(&mouse_x, &mouse_y);
 
-		//int diffx = mouse_x - (w / 2);
-		//int diffy = (h / 2) - mouse_y;
+		int diffx = mouse_x - (w / 2);
+		int diffy = (h / 2) - mouse_y;
 
-		//cam->setYaw(cam->getYaw() + diffx * mouseSens);
-		//cam->setPitch(cam->getPitch() + diffy * mouseSens);
+		cam->setYaw(cam->getYaw() + diffx * mouseSens);
+		cam->setPitch(cam->getPitch() + diffy * mouseSens);
 
-		//SDL_WarpMouseInWindow(window, w / 2, h / 2);
+		SDL_WarpMouseInWindow(window, w / 2, h / 2);
 
 		glm::vec3 direction;
 		direction.x = cos(glm::radians(cam->getYaw())) * cos(glm::radians(cam->getPitch()));
@@ -213,13 +221,25 @@ namespace GE {
 				case SDL_SCANCODE_UP:
 					keyStates[UP] = true;
 					break;
+				case SDL_SCANCODE_W:
+					keyStates[UP] = true;
+					break;
 				case SDL_SCANCODE_DOWN:
+					keyStates[DOWN] = true;
+					break;
+				case SDL_SCANCODE_S:
 					keyStates[DOWN] = true;
 					break;
 				case SDL_SCANCODE_LEFT:
 					keyStates[LEFT] = true;
 					break;
+				case SDL_SCANCODE_A:
+					keyStates[LEFT] = true;
+					break;
 				case SDL_SCANCODE_RIGHT:
+					keyStates[RIGHT] = true;
+					break;
+				case SDL_SCANCODE_D:
 					keyStates[RIGHT] = true;
 					break;
 				}
@@ -230,13 +250,25 @@ namespace GE {
 				case SDL_SCANCODE_UP:
 					keyStates[UP] = false;
 					break;
+				case SDL_SCANCODE_W:
+					keyStates[UP] = false;
+					break;
 				case SDL_SCANCODE_DOWN:
+					keyStates[DOWN] = false;
+					break;
+				case SDL_SCANCODE_S:
 					keyStates[DOWN] = false;
 					break;
 				case SDL_SCANCODE_LEFT:
 					keyStates[LEFT] = false;
 					break;
+				case SDL_SCANCODE_A:
+					keyStates[LEFT] = false;
+					break;
 				case SDL_SCANCODE_RIGHT:
+					keyStates[RIGHT] = false;
+					break;
+				case SDL_SCANCODE_D:
 					keyStates[RIGHT] = false;
 					break;
 				}

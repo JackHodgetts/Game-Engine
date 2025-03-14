@@ -18,6 +18,7 @@ namespace GE {
 	class GameEngine {
 	public:
 		GameEngine();			// Constructor
+		GameEngine(int _w, int _h);
 
 		virtual ~GameEngine();	// Destructor
 
