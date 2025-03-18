@@ -5,7 +5,7 @@ out vec2 TexCoords;
 
 uniform mat4 projectionMatrix;
 
-void main () {
+void main ( ) {
 	gl_Position = projectionMatrix * vec4 (vertex.xy, 0.0, 1.0);
 
 	TexCoords = vertex.zw;

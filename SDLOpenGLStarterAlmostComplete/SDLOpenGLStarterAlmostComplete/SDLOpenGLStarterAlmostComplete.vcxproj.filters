@@ -94,7 +94,7 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="fontrender.vert" />
-    <None Include="fontrender.frag" />
+    <None Include="fontrenderft.vert" />
+    <None Include="fontrenderft.frag" />
   </ItemGroup>
 </Project>

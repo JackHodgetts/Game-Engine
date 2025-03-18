@@ -175,8 +175,8 @@
     <ClInclude Include="Texture.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="fontrender.frag" />
-    <None Include="fontrender.vert" />
+    <None Include="fontrenderft.frag" />
+    <None Include="fontrenderft.vert" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
