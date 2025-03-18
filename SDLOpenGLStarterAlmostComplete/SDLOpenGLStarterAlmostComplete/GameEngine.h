@@ -11,6 +11,7 @@
 #include "Skydome.h"
 #include "Billboard.h"
 #include "BillboardRenderer.h"
+#include "FontRendererFT.h"
 
 namespace GE {
 
@@ -78,7 +79,7 @@ namespace GE {
 		Billboard* bb;
 		BillboardRenderer* bbr;
 
-		//TriangleRenderer* triangle;
+		FontRendererFT* fontFT;
 	};
 
 	// Helper function

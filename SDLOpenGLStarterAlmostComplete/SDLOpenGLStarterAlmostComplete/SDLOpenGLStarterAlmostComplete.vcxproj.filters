@@ -51,6 +51,9 @@
     <ClCompile Include="BillboardRenderer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="FontRendererFT.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GameEngine.h">
@@ -86,5 +89,12 @@
     <ClInclude Include="BillboardRenderer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="FontRendererFT.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="fontrender.vert" />
+    <None Include="fontrender.frag" />
   </ItemGroup>
 </Project>

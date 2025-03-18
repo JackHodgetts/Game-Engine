@@ -79,8 +79,8 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
-    <LibraryPath>..\glew-2.1.0\lib\Release\x64;..\SDL2-2.26.2\lib\x64;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64);..\assimp\lib\x64;..\SDL2_image-2.8.2\lib\x64</LibraryPath>
-    <IncludePath>..\SDL2-2.26.2\include;..\glew-2.1.0\include;..\glm-1.0.1-light;..\assimp\include;..\SDL2_image-2.8.2\include;$(IncludePath)</IncludePath>
+    <LibraryPath>..\glew-2.1.0\lib\Release\x64;..\SDL2-2.26.2\lib\x64;$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64);..\assimp\lib\x64;..\SDL2_image-2.8.2\lib\x64;..\freetype\win64</LibraryPath>
+    <IncludePath>..\SDL2-2.26.2\include;..\glew-2.1.0\include;..\glm-1.0.1-light;..\assimp\include;..\SDL2_image-2.8.2\include;..\freetype\include;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
@@ -125,7 +125,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>opengl32.lib;glew32.lib;SDL2.lib;SDL2main.lib;assimp-vc142-mtd.lib;SDL2_image.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>opengl32.lib;glew32.lib;SDL2.lib;SDL2main.lib;assimp-vc142-mtd.lib;SDL2_image.lib;freetype.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -149,6 +149,7 @@
     <ClCompile Include="Billboard.cpp" />
     <ClCompile Include="BillboardRenderer.cpp" />
     <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="FontRendererFT.cpp" />
     <ClCompile Include="GameEngine.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Model.cpp" />
@@ -163,6 +164,7 @@
     <ClInclude Include="Billboard.h" />
     <ClInclude Include="BillboardRenderer.h" />
     <ClInclude Include="Camera.h" />
+    <ClInclude Include="FontRendererFT.h" />
     <ClInclude Include="GameEngine.h" />
     <ClInclude Include="Model.h" />
     <ClInclude Include="ModelRenderer.h" />
@@ -171,6 +173,10 @@
     <ClInclude Include="Skydome.h" />
     <ClInclude Include="Terrain.h" />
     <ClInclude Include="Texture.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="fontrender.frag" />
+    <None Include="fontrender.vert" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

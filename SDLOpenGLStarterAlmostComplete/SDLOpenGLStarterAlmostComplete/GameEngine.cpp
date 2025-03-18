@@ -164,6 +164,10 @@ namespace GE {
 
 		bbr->init();
 
+		fontFT = new FontRendererFT();
+
+		fontFT->init();
+
 
 		// Got this far then must have been successful setting up SDL and OpenGL
 		return true;
@@ -322,6 +326,8 @@ namespace GE {
 		fenceMr->draw(cam, fenceM);
 
 		bbr->draw(bb, cam);
+
+		fontFT->RenderText("Hello World", 0, 0, 1.0f, glm::vec3(1.0f, 1.0f, 1.0f));
 
 		SDL_GL_SwapWindow(window);
 
