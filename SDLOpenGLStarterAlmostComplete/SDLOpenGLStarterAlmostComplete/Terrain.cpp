@@ -10,7 +10,7 @@ namespace GE {
 		// pass the name of the heightmap image file to the constructor rather
 		// than hard code the name into the constructor
 
-		SDL_Surface* heightMap = IMG_Load("./assets/terrain-heightmap.png");
+		SDL_Surface* heightMap = IMG_Load("./assets/HeightMap.png");
 
 
 		// 2. Get the resolution of the heightmap image as it defines the

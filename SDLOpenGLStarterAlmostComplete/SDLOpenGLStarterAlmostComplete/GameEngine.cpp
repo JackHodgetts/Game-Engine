@@ -102,8 +102,8 @@ namespace GE {
 
 		terrain = new Terrain();
 
-		std::cout << "Attempting to load model from path: .//assets/terrain-texture.png" << std::endl;
-		terrainTexture = new Texture(".//assets/terrain-texture.png");
+		std::cout << "Attempting to load model from path: .//assets/TextureMap.png" << std::endl;
+		terrainTexture = new Texture(".//assets/TextureMap.png");
 
 		if (!terrainTexture) {
 			std::cerr << "Failed to load terrain texture!" << std::endl;
