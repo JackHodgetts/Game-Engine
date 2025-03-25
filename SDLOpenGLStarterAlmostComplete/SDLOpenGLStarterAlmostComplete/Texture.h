@@ -21,7 +21,20 @@ namespace GE {
 		}
 
 		~Texture() {
+			glDeleteTextures(1, &textureName);
+		}
 
+		Texture(GLuint name) {
+			textureName = name;
+
+			glBindTexture(GL_TEXTURE_2D, textureName);
+
+			glGetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_WIDTH, &width);
+			glGetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_HEIGHT, &height);
+
+			glBindTexture(GL_TEXTURE_2D, 0);
+
+			format = GL_RGBA;
 		}
 
 		int getWidth() {

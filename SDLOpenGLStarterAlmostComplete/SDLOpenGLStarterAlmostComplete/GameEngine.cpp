@@ -158,7 +158,7 @@ namespace GE {
 		bb->setScaleX(10.f);
 		bb->setScaleY(10.f);
 
-		bb->setZ(-10.0f);
+		bb->setZ(-50.0f);
 
 		bbr = new BillboardRenderer();
 

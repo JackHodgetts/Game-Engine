@@ -80,8 +80,8 @@ namespace GE {
 
 	void BillboardRenderer::draw(Billboard* b, Camera* cam)
 	{
-		//glEnable(GL_BLEND);
-		//glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+		glEnable(GL_BLEND);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
 		// Calculate the transformation matrix for the object.  Start with the identity matrix
 		// No rotation as going to look down the z axis
@@ -135,7 +135,7 @@ namespace GE {
 		// Unselect the program from the context
 		glUseProgram(0);
 
-		//		glDisable(GL_BLEND);
+		glDisable(GL_BLEND);
 	}
 
 }
