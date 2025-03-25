@@ -149,7 +149,7 @@ namespace GE {
 		fenceMr->setScale(1.0f, 1.0f, 1.0f);
 		fenceMr->setTexture(fenceTex);
 
-		skybox = new SkyboxRenderer(".//assets/front.jpg", ".//assets/back.jpg", ".//assets/right.jpg", ".//assets/left.jpg", ".//assets/top.jpg", ".//assets/bottom.jpg");
+		skybox = new SkyboxRenderer(".//assets/yonder_ft.jpg", ".//assets/yonder_bk.jpg", ".//assets/yonder_lf.jpg", ".//assets/yonder_rt.jpg", ".//assets/yonder_up.jpg", ".//assets/yonder_dn.jpg");
 
 		bbTex = new Texture(".//assets/tree.png");
 
