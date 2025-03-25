@@ -1,5 +1,6 @@
 #include "GameEngine.h"
 #include <iostream>
+#include <sstream>
 
 namespace GE {
 
@@ -164,6 +165,24 @@ namespace GE {
 
 		bbr->init();
 
+		gr = new GUIRenderer();
+
+		gr->init(w, h);
+
+		FPSMsg = new GUIText(0, 0, "FPS goes here", "./Oswald-Regular.ttf");
+
+		Texture* miniMapTex = new Texture(".//assets/terrain-texture-mini-map.png");
+
+		miniMapImg = new GUIImage(0, 0, miniMapTex);
+
+		Texture* miniMapPlayerTex = new Texture(".//assets/player-mini-map-img.png");
+
+		miniMapPlayerImg = new GUIImage(0, 0, miniMapPlayerTex);
+
+		last_time = current_time = SDL_GetTicks();
+
+		frame_count = 0;
+
 		fontFT = new FontRendererFT();
 
 		fontFT->init();
@@ -302,6 +321,26 @@ namespace GE {
 	// Does nothing for this example
 	void GameEngine::update() {
 		
+		miniMapPlayerImg->setX(cam->getPos().x);
+		miniMapPlayerImg->setY(cam->getPos().z);
+
+		current_time = SDL_GetTicks();
+
+		if (current_time - last_time > 1000) {
+
+			std::ostringstream msg;
+
+			msg << "FPS = " << frame_count;
+
+			FPSMsg->setText(msg.str());
+
+			frame_count = 0;
+
+			last_time = current_time;
+		}
+
+		frame_count++;
+
 		shipMr->setRotation(0.0f, shipMr->getRotY() + 2.5f, 0.0f);
 
 	}
@@ -329,6 +368,10 @@ namespace GE {
 
 		fontFT->RenderText("Hello World", 0, 0, 1.0f, glm::vec3(1.0f, 1.0f, 1.0f));
 
+		gr->drawImage(miniMapImg);
+		gr->drawText(FPSMsg);
+		gr->drawImage(miniMapPlayerImg);
+
 		SDL_GL_SwapWindow(window);
 
 
@@ -346,6 +389,11 @@ namespace GE {
 
 		mrTerrain->destroy();
 
+		delete FPSMsg;
+
+		delete miniMapImg;
+		delete miniMapPlayerImg;
+
 		delete shipM;
 		delete shipMr;
 
@@ -357,6 +405,8 @@ namespace GE {
 		delete bbr;
 		delete bb;
 		delete bbTex;
+
+		delete gr;
 
 		SDL_DestroyWindow(window);
 

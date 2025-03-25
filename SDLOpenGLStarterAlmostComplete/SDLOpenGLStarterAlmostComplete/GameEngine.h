@@ -12,6 +12,7 @@
 #include "Billboard.h"
 #include "BillboardRenderer.h"
 #include "FontRendererFT.h"
+#include "GUIRenderer.h"
 
 namespace GE {
 
@@ -74,12 +75,24 @@ namespace GE {
 
 		SkyboxRenderer* skybox;
 
+		//GUI
+		GUIRenderer* gr;
+
+		//FPSMsg text object
+		GUIText* FPSMsg;
+
+		//Minimap
+		GUIImage* miniMapImg;
+		GUIImage* miniMapPlayerImg;
+
 		//Billboard Objects
 		Texture* bbTex;
 		Billboard* bb;
 		BillboardRenderer* bbr;
 
 		FontRendererFT* fontFT;
+
+		Uint32 last_time, current_time, frame_count;
 	};
 
 	// Helper function

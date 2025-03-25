@@ -54,6 +54,12 @@
     <ClCompile Include="FontRendererFT.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="FontRenderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GUIRenderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GameEngine.h">
@@ -92,9 +98,17 @@
     <ClInclude Include="FontRendererFT.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="FontRenderer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GUIRenderer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="fontrenderft.vert" />
     <None Include="fontrenderft.frag" />
+    <None Include="GUI.frag" />
+    <None Include="GUI.vert" />
   </ItemGroup>
 </Project>
