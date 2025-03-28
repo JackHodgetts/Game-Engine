@@ -135,6 +135,20 @@ namespace GE {
 		shipMr->setScale(0.2f, 0.2f, 0.2f);
 		shipMr->setTexture(shipTex);
 
+		house1M = new Model();
+
+		std::cout << "Attempting to load model from path: .//assets/House_1.obj" << std::endl;
+		bool HouseTest = house1M->loadFromFile(".//assets/House_1.obj");
+
+		houseTex = new Texture(".//assets/house_mat_Base_Color");
+		std::cout << "Attempting to load Texture from path: .//assets/house_mat_Base_Color.obj" << std::endl;
+
+		houseMr = new ModelRenderer();
+
+		houseMr->init();
+		houseMr->setPos(0.0f, 0.0f, -10.0f);
+		houseMr->setTexture(houseTex);
+
 		fenceM = new Model();
 
 		std::cout << "Attempting to laod model from path: .//assets/fence.obj" << std::endl;
@@ -363,6 +377,7 @@ namespace GE {
 
 		shipMr->draw(cam, shipM);
 		fenceMr->draw(cam, fenceM);
+		houseMr->draw(cam, house1M);
 
 		bbr->draw(bb, cam);
 
@@ -399,6 +414,9 @@ namespace GE {
 
 		delete fenceM;
 		delete fenceMr;
+
+		delete house1M;
+		delete houseMr;
 
 		delete skybox;
 

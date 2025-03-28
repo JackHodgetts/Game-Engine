@@ -54,24 +54,22 @@ namespace GE {
 		//Models
 		Model* shipM;
 		Model* fenceM;
+		Model* house1M;
 
 		//Model Renderers
 		ModelRenderer* shipMr;
 		ModelRenderer* fenceMr;
+		ModelRenderer* houseMr;
 
 		//Terrain
 		Terrain* terrain;
 		Texture* terrainTexture;
 		ModelRenderer* mrTerrain;
 
-		//Skydome
-		Skydome* skydome;
-		Texture* skydomeTexture;
-		ModelRenderer* mrSkydome;
-
 		//Textures
 		Texture* shipTex;
 		Texture* fenceTex;
+		Texture* houseTex;
 
 		SkyboxRenderer* skybox;
 
