@@ -110,7 +110,7 @@ namespace GE {
 			"vec4 texColour = texture(sampler, uv).rgba;\n" //15
 			"vec3 normalizedNormal = normalize(outNormal);\n" //16
 			"vec3 lightDirection = normalize(lightPos - posW);\n" //17
-			"float diffIllum = max(dot(normalizedNormal, lightDirection), 0.0f);\n" //18
+			"float diffIllum = max(dot(normalizedNormal, lightDirection), 1.0f);\n" //18
 			"vec3 diffuse = diffIllum * lightColour;\n" //19
 			"vec3 viewDir = normalize(viewPos - posW);\n" //20
 			"vec3 reflectDirection = reflect(-lightDirection, normalizedNormal);\n"
