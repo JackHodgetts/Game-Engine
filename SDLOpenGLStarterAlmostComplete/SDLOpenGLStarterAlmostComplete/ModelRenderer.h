@@ -91,6 +91,8 @@ namespace GE
 		GLuint vertexLocation;
 
 		GLuint vertexUVLocation;
+
+		GLint vertexNormal;
 		
 		float pos_x, pos_y, pos_z;
 		float rot_x, rot_y, rot_z;
@@ -102,6 +104,8 @@ namespace GE
 		GLuint viewUniformId;
 		GLuint projectionUniformId;
 		GLuint samplerId;
+
+		GLuint viewPosID;
 
 		Texture* tex;
 	};

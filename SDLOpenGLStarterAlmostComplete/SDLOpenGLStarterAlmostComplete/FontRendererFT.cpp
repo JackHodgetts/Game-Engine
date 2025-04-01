@@ -20,9 +20,9 @@ namespace GE {
         // 7. Load the font from which we'll create textures for each character
         FT_Face face;
 
-        std::cout << "Attempting to load text from path: ./Oswald-Regular.ttf" << std::endl;
+        std::cout << "Attempting to load text from path: ./Japanese3017-Eljn.ttf" << std::endl;
 
-        if (FT_New_Face(ft, "./Oswald-Regular.ttf", 0, &face)) {
+        if (FT_New_Face(ft, "./Japanese3017-Eljn.ttf", 0, &face)) {
 
             std::cout << "Error freetype: failed to load font" << std::endl;
             return;

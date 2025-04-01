@@ -37,7 +37,9 @@ namespace GE {
 
 					const aiVector3D uv = mesh->mTextureCoords[0][face.mIndices[vertIdx]];
 
-					loadedVertices.push_back(Vertex(pos->x, pos->y, pos->z, uv.x, uv.y));
+					const aiVector3D* norm = &mesh->mNormals[face.mIndices[vertIdx]];
+
+					loadedVertices.push_back(Vertex(pos->x, pos->y, pos->z, uv.x, uv.y, norm->x, norm->y, norm->z));
 				}
 			}
 		}

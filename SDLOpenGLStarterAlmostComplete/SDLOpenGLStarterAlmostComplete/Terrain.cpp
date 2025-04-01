@@ -78,7 +78,7 @@ namespace GE {
 				u = (float)column / (float)(width - 1);
 				v = (float)(height - row) / (float)(height - 1);
 
-				vertices.push_back(Vertex(x, y, z, u, v));
+				vertices.push_back(Vertex(x, y, z, u, v, 10.0f, 10.0f, 10.0f));
 
 			}
 		}

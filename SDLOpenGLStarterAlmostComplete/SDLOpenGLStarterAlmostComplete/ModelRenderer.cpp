@@ -55,13 +55,18 @@ namespace GE {
 		const GLchar* V_ShaderCode[] = {
 			"#version 410\n"
 			"in vec3 vertexPos3D;\n"
+			"in vec3 vertexNormal;\n"
 			"in vec2 vUV;\n"
 			"out vec2 uv;\n"
+			"out vec3 posW;\n"
+			"out vec3 outNormal;\n"
 			"uniform mat4 viewMat;\n"
 			"uniform mat4 projMat;\n"
 			"uniform mat4 transformMat;\n"
 			"void main() {\n"
 			"vec4 v = vec4(vertexPos3D.xyz, 1);\n"
+			"posW = vec3(viewMat * transformMat * v);\n"
+			"outNormal = vec3(viewMat * transformMat * vec4(vertexNormal, 0.0f));\n"
 			"v = projMat * viewMat * transformMat * v;\n"
 			"gl_Position = v;\n"
 			"uv = vUV;\n"
@@ -88,13 +93,31 @@ namespace GE {
 		GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
 
 		const GLchar* F_ShaderCode[] = {
-			"#version 410\n"
-			"in vec2 uv;\n"
-			"uniform sampler2D sampler;\n"
-			"out vec4 fragmentColour;\n"
-			"void main()\n"
-			"{\n"
-			"fragmentColour = texture(sampler, uv).rgba;\n"
+			"#version 410\n" //1
+			"in vec2 uv;\n" //2
+			"in vec3 outNormal;\n" //3
+			"in vec3 posW;\n" //4
+			"const vec3 lightColour = vec3(1.0f, 1.0f, 1.0f);\n" //5
+			"const vec3 ambient = vec3(0.2f, 0.2f, 0.2f);\n" //6
+			"const vec3 lightPos = vec3(0.0f, 0.0f, 0.0f);\n" //7
+			"const float shininess = 32.0f;\n" //8
+			"const float specularStrength = 0.2f;\n" //9
+			"uniform vec3 viewPos;\n" //10 
+			"uniform sampler2D sampler;\n" //11
+			"out vec4 fragmentColour;\n" //12
+			"void main()\n" //13
+			"{\n" //14
+			"vec4 texColour = texture(sampler, uv).rgba;\n" //15
+			"vec3 normalizedNormal = normalize(outNormal);\n" //16
+			"vec3 lightDirection = normalize(lightPos - posW);\n" //17
+			"float diffIllum = max(dot(normalizedNormal, lightDirection), 0.0f);\n" //18
+			"vec3 diffuse = diffIllum * lightColour;\n" //19
+			"vec3 viewDir = normalize(viewPos - posW);\n" //20
+			"vec3 reflectDirection = reflect(-lightDirection, normalizedNormal);\n"
+			"float spec = pow(max(dot(viewDir, reflectDirection), 0.0f), shininess);\n"
+			"vec3 specular = specularStrength * spec * lightColour;\n"
+			"vec3 finalColour = ambient + diffuse * texColour.rgb + specular;\n"
+			"fragmentColour = vec4(finalColour, texColour.a);\n"
 			"}\n"
 		};
 
@@ -140,10 +163,17 @@ namespace GE {
 			std::cerr << "Problem getting vUV" << std::endl;
 		}
 
+		vertexNormal = glGetAttribLocation(programId, "vertexNormal");
+
+		if (vertexNormal == -1) {
+			std::cerr << "Problem getting vertexNormal" << std::endl;
+		}
+
 		viewUniformId = glGetUniformLocation(programId, "viewMat");
 		projectionUniformId = glGetUniformLocation(programId, "projMat");
 		transformUniformId = glGetUniformLocation(programId, "transformMat");
 		samplerId = glGetUniformLocation(programId, "sampler");
+		viewPosID = glGetUniformLocation(programId, "viewPos");
 
 		std::cout << "ModelRenderer initialized." << std::endl;
 	}
@@ -173,6 +203,8 @@ namespace GE {
 		glUniformMatrix4fv(viewUniformId, 1, GL_FALSE, glm::value_ptr(viewMat));
 		glUniformMatrix4fv(projectionUniformId, 1, GL_FALSE, glm::value_ptr(projectionMat));
 
+		glUniform3f(viewPosID, cam->getPosX(), cam->getPosY(), cam->getPosZ());
+
 		glBindBuffer(GL_ARRAY_BUFFER, terrain->getVertices());
 
 		glEnableVertexAttribArray(vertexLocation);
@@ -182,6 +214,10 @@ namespace GE {
 		glEnableVertexAttribArray(vertexUVLocation);
 
 		glVertexAttribPointer(vertexUVLocation, 4, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, u));
+
+		glEnableVertexAttribArray(vertexNormal);
+
+		glVertexAttribPointer(vertexNormal, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, nx));
 
 		glActiveTexture(GL_TEXTURE0);
 		glUniform1i(samplerId, 0);
@@ -197,6 +233,8 @@ namespace GE {
 		glDisableVertexAttribArray(vertexLocation);
 
 		glDisableVertexAttribArray(vertexUVLocation);
+
+		glDisableVertexAttribArray(vertexNormal);
 
 		glBindBuffer(GL_ARRAY_BUFFER, 0);
 
@@ -229,6 +267,8 @@ namespace GE {
 		glUniformMatrix4fv(viewUniformId, 1, GL_FALSE, glm::value_ptr(viewMat));
 		glUniformMatrix4fv(projectionUniformId, 1, GL_FALSE, glm::value_ptr(projectionMat));
 
+		glUniform3f(viewPosID, cam->getPosX(), cam->getPosY(), cam->getPosZ());
+
 		glBindBuffer(GL_ARRAY_BUFFER, model->getVertices());
 
 		glEnableVertexAttribArray(vertexLocation);
@@ -239,6 +279,10 @@ namespace GE {
 
 		glVertexAttribPointer(vertexUVLocation, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, u));
 
+		glEnableVertexAttribArray(vertexNormal);
+
+		glVertexAttribPointer(vertexNormal, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, nx));
+
 		glActiveTexture(GL_TEXTURE);
 		glUniform1i(samplerId, 0);
 		glBindTexture(GL_TEXTURE_2D, tex->getTextureName());
@@ -248,6 +292,8 @@ namespace GE {
 		glDisableVertexAttribArray(vertexLocation);
 
 		glDisableVertexAttribArray(vertexUVLocation);
+
+		glDisableVertexAttribArray(vertexNormal);
 
 		glBindBuffer(GL_ARRAY_BUFFER, 0);
 

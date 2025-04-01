@@ -140,7 +140,7 @@ namespace GE {
 		std::cout << "Attempting to load model from path: .//assets/House_1.obj" << std::endl;
 		bool HouseTest = house1M->loadFromFile(".//assets/House_1.obj");
 
-		houseTex = new Texture(".//assets/house_mat_Base_Color");
+		houseTex = new Texture(".//assets/house_mat_Base_Color.png");
 		std::cout << "Attempting to load Texture from path: .//assets/house_mat_Base_Color.obj" << std::endl;
 
 		houseMr = new ModelRenderer();
@@ -183,7 +183,7 @@ namespace GE {
 
 		gr->init(w, h);
 
-		FPSMsg = new GUIText(0, 0, "FPS goes here", "./Oswald-Regular.ttf");
+		FPSMsg = new GUIText(0, 0, "FPS goes here", "./Japanese3017-Eljn.ttf");
 
 		Texture* miniMapTex = new Texture(".//assets/terrain-texture-mini-map.png");
 

@@ -12,13 +12,13 @@ namespace GE {
 	// Billboard quad.  Quad is a square so use scale
 	// to get correct dimensions.  Is on 0,0,0
 	Vertex billboard[] = {
-		Vertex(0.5f, 1.0f, 0.0f, 1.0f, 1.0f),
-		Vertex(-0.5f, 1.0f, 0.0f, 0.0f, 1.0f),
-		Vertex(-0.5f, 0.0f, 0.0f, 0.0f, 0.0f),
+		Vertex(0.5f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f),
+		Vertex(-0.5f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f),
+		Vertex(-0.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f),
 
-		Vertex(-0.5f, 0.0f, 0.0f, 0.0f, 0.0f),
-		Vertex(0.5f, 0.0f, 0.0f, 1.0f, 0.0f),
-		Vertex(0.5f, 1.0f, 0.0f, 1.0f, 1.0f)
+		Vertex(-0.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f),
+		Vertex(0.5f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f),
+		Vertex(0.5f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f)
 	};
 
 	BillboardRenderer::BillboardRenderer()

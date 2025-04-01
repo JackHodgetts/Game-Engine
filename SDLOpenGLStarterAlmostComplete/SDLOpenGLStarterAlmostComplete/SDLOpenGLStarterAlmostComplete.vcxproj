@@ -158,7 +158,6 @@
     <ClCompile Include="ModelRenderer.cpp" />
     <ClCompile Include="ShaderUtils.cpp" />
     <ClCompile Include="SkyboxRenderer.cpp" />
-    <ClCompile Include="Skydome.cpp" />
     <ClCompile Include="Terrain.cpp" />
     <ClCompile Include="Texture.cpp" />
   </ItemGroup>
@@ -174,7 +173,6 @@
     <ClInclude Include="ModelRenderer.h" />
     <ClInclude Include="ShaderUtils.h" />
     <ClInclude Include="SkyboxRenderer.h" />
-    <ClInclude Include="Skydome.h" />
     <ClInclude Include="Terrain.h" />
     <ClInclude Include="Texture.h" />
   </ItemGroup>
