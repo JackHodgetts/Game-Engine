@@ -57,6 +57,9 @@
     <ClCompile Include="GUIRenderer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="InstancedRenderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GameEngine.h">
@@ -98,11 +101,16 @@
     <ClInclude Include="GUIRenderer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="InstancedRenderer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="fontrenderft.vert" />
     <None Include="fontrenderft.frag" />
     <None Include="GUI.frag" />
     <None Include="GUI.vert" />
+    <None Include="instance.frag" />
+    <None Include="instance.vert" />
   </ItemGroup>
 </Project>

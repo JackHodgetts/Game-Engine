@@ -153,6 +153,7 @@
     <ClCompile Include="FontRendererFT.cpp" />
     <ClCompile Include="GameEngine.cpp" />
     <ClCompile Include="GUIRenderer.cpp" />
+    <ClCompile Include="InstancedRenderer.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Model.cpp" />
     <ClCompile Include="ModelRenderer.cpp" />
@@ -169,6 +170,7 @@
     <ClInclude Include="FontRendererFT.h" />
     <ClInclude Include="GameEngine.h" />
     <ClInclude Include="GUIRenderer.h" />
+    <ClInclude Include="InstancedRenderer.h" />
     <ClInclude Include="Model.h" />
     <ClInclude Include="ModelRenderer.h" />
     <ClInclude Include="ShaderUtils.h" />
@@ -181,6 +183,8 @@
     <None Include="fontrenderft.vert" />
     <None Include="GUI.frag" />
     <None Include="GUI.vert" />
+    <None Include="instance.frag" />
+    <None Include="instance.vert" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
