@@ -205,7 +205,7 @@ namespace GE {
 
 		ir->init();
 
-		std::vector<InstancedRenderer> instances;
+		std::vector<InstancePosRotScale> instances;
 
 		const int num_houses = 5;
 		for (int count = 0; count < num_houses; count++) {
