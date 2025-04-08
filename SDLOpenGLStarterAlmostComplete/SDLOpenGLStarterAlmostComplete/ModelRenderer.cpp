@@ -93,26 +93,26 @@ namespace GE {
 		GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
 
 		const GLchar* F_ShaderCode[] = {
-			"#version 410\n" //1
-			"in vec2 uv;\n" //2
-			"in vec3 outNormal;\n" //3
-			"in vec3 posW;\n" //4
-			"const vec3 lightColour = vec3(1.0f, 1.0f, 1.0f);\n" //5
-			"const vec3 ambient = vec3(0.2f, 0.2f, 0.2f);\n" //6
-			"const vec3 lightPos = vec3(0.0f, 0.0f, 0.0f);\n" //7
-			"const float shininess = 32.0f;\n" //8
-			"const float specularStrength = 0.2f;\n" //9
-			"uniform vec3 viewPos;\n" //10 
-			"uniform sampler2D sampler;\n" //11
-			"out vec4 fragmentColour;\n" //12
-			"void main()\n" //13
-			"{\n" //14
-			"vec4 texColour = texture(sampler, uv).rgba;\n" //15
-			"vec3 normalizedNormal = normalize(outNormal);\n" //16
-			"vec3 lightDirection = normalize(lightPos - posW);\n" //17
-			"float diffIllum = max(dot(normalizedNormal, lightDirection), 1.0f);\n" //18
-			"vec3 diffuse = diffIllum * lightColour;\n" //19
-			"vec3 viewDir = normalize(viewPos - posW);\n" //20
+			"#version 410\n" 
+			"in vec2 uv;\n" 
+			"in vec3 outNormal;\n" 
+			"in vec3 posW;\n" 
+			"const vec3 lightColour = vec3(1.0f, 1.0f, 1.0f);\n" 
+			"const vec3 ambient = vec3(0.2f, 0.2f, 0.2f);\n" 
+			"const vec3 lightPos = vec3(0.0f, 0.0f, 0.0f);\n" 
+			"const float shininess = 32.0f;\n" 
+			"const float specularStrength = 0.2f;\n" 
+			"uniform vec3 viewPos;\n" 
+			"uniform sampler2D sampler;\n" 
+			"out vec4 fragmentColour;\n" 
+			"void main()\n" 
+			"{\n" 
+			"vec4 texColour = texture(sampler, uv).rgba;\n" 
+			"vec3 normalizedNormal = normalize(outNormal);\n" 
+			"vec3 lightDirection = normalize(lightPos - posW);\n" 
+			"float diffIllum = max(dot(normalizedNormal, lightDirection), 1.0f);\n" 
+			"vec3 diffuse = diffIllum * lightColour;\n" 
+			"vec3 viewDir = normalize(viewPos - posW);\n" 
 			"vec3 reflectDirection = reflect(-lightDirection, normalizedNormal);\n"
 			"float spec = pow(max(dot(viewDir, reflectDirection), 0.0f), shininess);\n"
 			"vec3 specular = specularStrength * spec * lightColour;\n"

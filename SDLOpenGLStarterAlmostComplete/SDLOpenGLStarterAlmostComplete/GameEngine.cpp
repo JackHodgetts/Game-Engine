@@ -201,6 +201,18 @@ namespace GE {
 
 		fontFT->init();
 
+		ir = new InstancedRenderer();
+
+		ir->init();
+
+		std::vector<InstancedRenderer> instances;
+
+		const int num_houses = 5;
+		for (int count = 0; count < num_houses; count++) {
+			instances.push_back(InstancePosRotScale{ 0.0f, 0.0f, count * -10.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f });
+		}
+
+		ir->setInstanceData(instances);
 
 		// Got this far then must have been successful setting up SDL and OpenGL
 		return true;
@@ -386,6 +398,10 @@ namespace GE {
 		gr->drawImage(miniMapImg);
 		gr->drawText(FPSMsg);
 		gr->drawImage(miniMapPlayerImg);
+
+
+
+		ir->drawInstanced(cam, house1M);
 
 		SDL_GL_SwapWindow(window);
 

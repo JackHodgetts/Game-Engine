@@ -13,6 +13,7 @@
 #include "BillboardRenderer.h"
 #include "FontRendererFT.h"
 #include "GUIRenderer.h"
+#include "InstancedRenderer.h"
 
 namespace GE {
 
@@ -87,6 +88,9 @@ namespace GE {
 		Texture* bbTex;
 		Billboard* bb;
 		BillboardRenderer* bbr;
+
+		//Instance Renderer
+		InstancedRenderer* ir;
 
 		FontRendererFT* fontFT;
 
