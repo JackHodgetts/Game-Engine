@@ -126,6 +126,7 @@ namespace GE {
 		bool result2 = shipM->loadFromFile(".//assets/space_frigate_6.obj");
 
 		shipTex = new Texture(".//assets/space_frigate_6_color.jpg");
+		std::cout << "Attempting to load model from path: .//assets/space_frigate_6_color.jpg" << std::endl;
 
 		shipMr = new ModelRenderer();
 
@@ -204,6 +205,7 @@ namespace GE {
 		ir = new InstancedRenderer();
 
 		ir->init();
+		ir->setTexture(houseTex);
 
 		std::vector<InstancePosRotScale> instances;
 
@@ -441,6 +443,8 @@ namespace GE {
 		delete bbTex;
 
 		delete gr;
+
+		delete ir;
 
 		SDL_DestroyWindow(window);
 

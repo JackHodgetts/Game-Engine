@@ -143,11 +143,11 @@ namespace GE {
 		glEnableVertexAttribArray(instanceMatLocation);
 		glVertexAttribPointer(instanceMatLocation, 4, GL_FLOAT, GL_FALSE, sizeof(glm::mat4), (void*)0);
 		glEnableVertexAttribArray(instanceMatLocation + 1);
-		glVertexAttribPointer(instanceMatLocation + 1, 4, GL_FLOAT, GL_FALSE, sizeof(glm::mat4), (void*)(sizeof(glm::mat4)));
+		glVertexAttribPointer(instanceMatLocation + 1, 4, GL_FLOAT, GL_FALSE, sizeof(glm::mat4), (void*)(sizeof(glm::vec4)));
 		glEnableVertexAttribArray(instanceMatLocation + 2);
-		glVertexAttribPointer(instanceMatLocation + 2, 4, GL_FLOAT, GL_FALSE, sizeof(glm::mat4), (void*)(2 * sizeof(glm::mat4)));
+		glVertexAttribPointer(instanceMatLocation + 2, 4, GL_FLOAT, GL_FALSE, sizeof(glm::mat4), (void*)(2 * sizeof(glm::vec4)));
 		glEnableVertexAttribArray(instanceMatLocation + 3);
-		glVertexAttribPointer(instanceMatLocation + 3, 4, GL_FLOAT, GL_FALSE, sizeof(glm::mat4), (void*)(3 * sizeof(glm::mat4)));
+		glVertexAttribPointer(instanceMatLocation + 3, 4, GL_FLOAT, GL_FALSE, sizeof(glm::mat4), (void*)(3 * sizeof(glm::vec4)));
 
 		// 9. Define how the instance data is used in terms of how many instances
 		// pass before the transformation matrix is updated.  1 means one instance
@@ -183,6 +183,7 @@ namespace GE {
 		glDisableVertexAttribArray(instanceMatLocation + 1);
 		glDisableVertexAttribArray(instanceMatLocation + 2);
 		glDisableVertexAttribArray(instanceMatLocation + 3);
+		glBindBuffer(GL_ARRAY_BUFFER, 0);
 		glUseProgram(0);
 
 		glDisable(GL_CULL_FACE);

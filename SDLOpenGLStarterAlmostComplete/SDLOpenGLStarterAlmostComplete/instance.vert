@@ -13,7 +13,7 @@ out vec2 uv;
 
 // View project matrices.  Note no model matrix as each instance
 // has its own matrix
-uniform mat4 transform
+uniform mat4 transform;
 uniform mat4 view;
 uniform mat4 projection;
 
