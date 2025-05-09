@@ -176,7 +176,7 @@ namespace GE {
 		void destroy();
 
 	private:
-		void drawTexture(int x, int y, Texture* tex, float scalefactor);
+		void drawTexture(int x, int y, Texture* tex);
 
 	private:
 		// Member fields
