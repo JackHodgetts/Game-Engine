@@ -101,6 +101,11 @@ namespace GE {
 			glm::vec3(0.0f, 1.0f, 0.0f),
 			45.0f, w / h, 0.1f, 1000.0f);
 
+		//mirrorCam = new Camera(glm::vec3(0.0f, 0.0f, 5.0f),
+		//	glm::vec3(0.0f, 0.0f, 0.0f),
+		//	glm::vec3(0.0f, 1.0f, 0.0f),
+		//	45.0f, w / h, 0.1f, 1000.0f);
+
 		terrain = new Terrain();
 
 		std::cout << "Attempting to load model from path: .//assets/TextureMap.png" << std::endl;
@@ -147,7 +152,8 @@ namespace GE {
 		houseMr = new ModelRenderer();
 
 		houseMr->init();
-		houseMr->setPos(0.0f, 0.0f, -10.0f);
+		houseMr->setPos(25.0f, 0.0f, 50.0f);
+		houseMr->setScale(0.8f, 0.8f, 0.8f);
 		houseMr->setTexture(houseTex);
 
 		fenceM = new Model();
@@ -184,13 +190,13 @@ namespace GE {
 
 		gr->init(w, h);
 
-		FPSMsg = new GUIText(0, 0, "FPS goes here", "./Japanese3017-Eljn.ttf");
+		FPSMsg = new GUIText(130, 0, "FPS goes here", "./Japanese3017-Eljn.ttf");
 
 		Texture* miniMapTex = new Texture(".//assets/terrain-texture-mini-map.png");
 
 		miniMapImg = new GUIImage(0, 0, miniMapTex);
 
-		Texture* miniMapPlayerTex = new Texture(".//assets/player-mini-map-img.png");
+		Texture* miniMapPlayerTex = new Texture(".//assets/Arrow-New.png");
 
 		miniMapPlayerImg = new GUIImage(0, 0, miniMapPlayerTex);
 
@@ -202,6 +208,27 @@ namespace GE {
 
 		fontFT->init();
 
+		fb = new FrameBuffer(w, h);
+
+		fb->init();
+
+		quadModel = new Model();
+
+		bool result = quadModel->loadFromFile(".//assets/scene_quad.obj");
+
+		if (!result) {
+			std::cerr << "Failed to load scene_quad.obj" << std::endl;
+		}
+
+		quadModelRenderer = new ModelRenderer();
+
+		quadModelRenderer->init();
+
+		quadModelRenderer->setPos(10.0f, 0.0f, -10.f);
+		quadModelRenderer->setScale(10.0f, 10.0f, 10.0f);
+
+		quadModelRenderer->setTexture(fb->getTexture());
+
 		ir = new InstancedRenderer();
 
 		ir->init();
@@ -209,9 +236,9 @@ namespace GE {
 
 		std::vector<InstancePosRotScale> instances;
 
-		const int num_houses = 5;
+		const int num_houses = 4;
 		for (int count = 0; count < num_houses; count++) {
-			instances.push_back(InstancePosRotScale{ 0.0f, 0.0f, count * -10.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f });
+			instances.push_back(InstancePosRotScale{ 0.0f, 0.0f, count * 10.0f + 35.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f });
 		}
 
 		ir->setInstanceData(instances);
@@ -262,6 +289,7 @@ namespace GE {
 		cam->setTarget(glm::normalize(direction));
 
 		bool keyStates[4] = { 0, 0, 0, 0 };
+		bool QPressed = false;
 
 		int UP = 0, DOWN = 1, LEFT = 2, RIGHT = 3;
 
@@ -293,6 +321,9 @@ namespace GE {
 				case SDL_SCANCODE_D:
 					keyStates[RIGHT] = true;
 					break;
+				case SDL_SCANCODE_Q:
+					QPressed = true; 
+					break;
 				}
 			}
 
@@ -322,8 +353,15 @@ namespace GE {
 				case SDL_SCANCODE_D:
 					keyStates[RIGHT] = false;
 					break;
+				case SDL_SCANCODE_Q:
+					QPressed = false;
+					break;
 				}
 			}
+		}
+
+		if (QPressed) {
+			miniMapImg->setScaleFactor(miniMapImg->getScaleFactor() + 0.1f);
 		}
 
 		if (keyStates[UP]) {
@@ -376,24 +414,38 @@ namespace GE {
 	// Draw method.  Will modify this to render more complex scenes
 	// For now clears the background
 	void GameEngine::draw() {
+		fb->beginRender();
 
-		glClearColor(0.392f, 0.584, 0.929, 1.0f);
+		glViewport(0, 0, w, h);
+		glClearColor(0.392f, 0.584f, 0.929f, 1.0f);
 		glEnable(GL_DEPTH_TEST);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
 		skybox->draw(cam);
-
 		mrTerrain->draw(cam, terrain);
-
-		if (!terrain) {
-			std::cerr << "Error: Terrain object is null!" << std::endl;
-		}
-
 		shipMr->draw(cam, shipM);
 		fenceMr->draw(cam, fenceM);
 		houseMr->draw(cam, house1M);
-
 		bbr->draw(bb, cam);
+		ir->drawInstanced(cam, house1M);
+
+		fb->endRender();
+
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+		glViewport(0, 0, w, h);
+		glClearColor(0.392f, 0.584f, 0.929f, 1.0f);
+		glEnable(GL_DEPTH_TEST);
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+		skybox->draw(cam);
+		mrTerrain->draw(cam, terrain);
+		shipMr->draw(cam, shipM);
+		fenceMr->draw(cam, fenceM);
+		houseMr->draw(cam, house1M);
+		bbr->draw(bb, cam);
+		ir->drawInstanced(cam, house1M);
+
+		quadModelRenderer->draw(cam, quadModel);
 
 		fontFT->RenderText("Hello World", 0, 0, 1.0f, glm::vec3(1.0f, 1.0f, 1.0f));
 
@@ -401,12 +453,7 @@ namespace GE {
 		gr->drawText(FPSMsg);
 		gr->drawImage(miniMapPlayerImg);
 
-
-
-		ir->drawInstanced(cam, house1M);
-
 		SDL_GL_SwapWindow(window);
-
 
 	}
 

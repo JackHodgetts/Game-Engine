@@ -14,6 +14,7 @@
 #include "FontRendererFT.h"
 #include "GUIRenderer.h"
 #include "InstancedRenderer.h"
+#include "FrameBuffer.h"
 
 namespace GE {
 
@@ -41,8 +42,6 @@ namespace GE {
 
 	private:
 		// Private data
-		
-		//int w, h;
 
 		// SDL window object to represent the frame
 		SDL_Window* window;
@@ -50,7 +49,9 @@ namespace GE {
 		// SDL Gl context to represent OpenGL in the program
 		SDL_GLContext glContext;
 
+		//Camera
 		Camera* cam;
+		//Camera* mirrorCam;
 
 		//Models
 		Model* shipM;
@@ -72,6 +73,7 @@ namespace GE {
 		Texture* fenceTex;
 		Texture* houseTex;
 
+		//SkyBox
 		SkyboxRenderer* skybox;
 
 		//GUI
@@ -92,9 +94,17 @@ namespace GE {
 		//Instance Renderer
 		InstancedRenderer* ir;
 
+		//FontRenderer
 		FontRendererFT* fontFT;
 
+		//FPS
 		Uint32 last_time, current_time, frame_count;
+
+		//FrameBuffer
+		FrameBuffer* fb;
+
+		Model* quadModel;
+		ModelRenderer* quadModelRenderer;
 	};
 
 	// Helper function

@@ -99,6 +99,9 @@ namespace GE {
 		int texW = text->getWidth();
 		int texH = text->getHeight(); 
 
+		texW = static_cast<int>(texW * scaleFactor);
+		texH = static_cast<int>(texH * scaleFactor);
+
 		// A quad is created on the fly for the text in screen co-ordinates, not
 		// world co-ordinates
 		GLuint vboTextQuad;

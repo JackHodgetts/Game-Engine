@@ -98,6 +98,7 @@ namespace GE {
 			yPos = y;
 
 			img = tex;
+			scaleFactor = 1.0f;
 		}
 		~GUIImage() {
 			delete img;
@@ -136,10 +137,20 @@ namespace GE {
 			return yPos;
 		}
 
+		void setScaleFactor(float scale) { 
+			scaleFactor = scale; 
+		}
+
+		float getScaleFactor() { 
+			return scaleFactor; 
+		}
+
 	private:
 		Texture* img;
 
 		int xPos, yPos;
+
+		float scaleFactor;
 	};
 
 	// Main GUI rendering class
@@ -165,7 +176,7 @@ namespace GE {
 		void destroy();
 
 	private:
-		void drawTexture(int x, int y, Texture* tex);
+		void drawTexture(int x, int y, Texture* tex, float scalefactor);
 
 	private:
 		// Member fields

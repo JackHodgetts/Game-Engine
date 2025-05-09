@@ -151,6 +151,7 @@
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="FontRenderer.cpp" />
     <ClCompile Include="FontRendererFT.cpp" />
+    <ClCompile Include="FrameBuffer.cpp" />
     <ClCompile Include="GameEngine.cpp" />
     <ClCompile Include="GUIRenderer.cpp" />
     <ClCompile Include="InstancedRenderer.cpp" />
@@ -168,6 +169,7 @@
     <ClInclude Include="Camera.h" />
     <ClInclude Include="FontRenderer.h" />
     <ClInclude Include="FontRendererFT.h" />
+    <ClInclude Include="FrameBuffer.h" />
     <ClInclude Include="GameEngine.h" />
     <ClInclude Include="GUIRenderer.h" />
     <ClInclude Include="InstancedRenderer.h" />
