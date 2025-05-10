@@ -111,14 +111,6 @@ namespace GE {
 		std::cout << "Attempting to load model from path: .//assets/TextureMap.png" << std::endl;
 		terrainTexture = new Texture(".//assets/TextureMap.png");
 
-		if (!terrainTexture) {
-			std::cerr << "Failed to load terrain texture!" << std::endl;
-		}
-		else {
-			std::cout << "Terrain texture loaded successfully." << std::endl;
-		}
-
-
 		mrTerrain = new ModelRenderer();
 		mrTerrain->init();
 		mrTerrain->setTexture(terrainTexture);
@@ -320,9 +312,19 @@ namespace GE {
 		quadModelRenderer->setTexture(fb->getTexture());
 
 		ir = new InstancedRenderer();
+		ir2 = new InstancedRenderer();
+		ir3 = new InstancedRenderer();
+
+		riceBase = new Model();
+		std::cout << "Attempting to load model from path: .//assets/RiceBase.obj" << std::endl;
+		bool ricebaseTest = riceBase->loadFromFile(".//assets/RiceBase.obj");
+		riceBaseTex = new Texture(".//assets/Grass.png");
 
 		ir->init();
 		ir->setTexture(houseTex);
+
+		ir2->init();
+		ir2->setTexture(riceBaseTex);
 
 		std::vector<InstancePosRotScale> instances;
 
@@ -336,7 +338,15 @@ namespace GE {
 			instances.push_back(InstancePosRotScale{ 40.0f, 1.5f, count * 8.0f + 50.0f, 0.0f, 180.0f, 0.0f, 0.5f, 0.5f, 0.5f });
 		}
 
+		std::vector<InstancePosRotScale> riceinstances;
+
+		const int num_ricebase = 2;
+		for (int count = 0; count < num_ricebase; count++) {
+			instances.push_back(InstancePosRotScale{ 40.0f, 1.5f, count * 5.0f + 20.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f });
+		}
+
 		ir->setInstanceData(instances);
+		ir2->setInstanceData(riceinstances);
 
 		// Got this far then must have been successful setting up SDL and OpenGL
 		return true;
@@ -550,6 +560,7 @@ namespace GE {
 		bbr->draw(bb, cam);
 		bbr1->draw(bb1, cam);
 		ir->drawInstanced(cam, house1M);
+		ir2->drawInstanced(cam, riceBase);
 
 		quadModelRenderer->draw(cam, quadModel);
 

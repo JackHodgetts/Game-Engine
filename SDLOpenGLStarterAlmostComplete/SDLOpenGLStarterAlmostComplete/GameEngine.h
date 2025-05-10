@@ -61,6 +61,8 @@ namespace GE {
 		Model* bucket;
 		Model* lantern;
 
+		Model* riceBase;
+
 		//Model Renderers
 		ModelRenderer* shipMr;
 		ModelRenderer* fenceMr;
@@ -89,6 +91,7 @@ namespace GE {
 		Texture* wellTex;
 		Texture* bucketTex;
 		Texture* lanternTex;
+		Texture* riceBaseTex;
 
 		//SkyBox
 		SkyboxRenderer* skybox;
