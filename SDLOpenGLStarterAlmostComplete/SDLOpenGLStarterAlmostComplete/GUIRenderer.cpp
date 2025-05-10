@@ -97,7 +97,7 @@ namespace GE {
 	{
 		// Get the width and height of the text in pixels
 		int texW = text->getWidth();
-		int texH = text->getHeight(); 
+		int texH = text->getHeight();
 
 		// A quad is created on the fly for the text in screen co-ordinates, not
 		// world co-ordinates

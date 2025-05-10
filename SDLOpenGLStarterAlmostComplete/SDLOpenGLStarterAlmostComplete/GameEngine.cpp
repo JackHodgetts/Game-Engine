@@ -152,7 +152,7 @@ namespace GE {
 		houseMr = new ModelRenderer();
 
 		houseMr->init();
-		houseMr->setPos(25.0f, 0.0f, 50.0f);
+		houseMr->setPos(0.0f, 0.0f, 50.0f);
 		houseMr->setScale(0.8f, 0.8f, 0.8f);
 		houseMr->setTexture(houseTex);
 
@@ -171,9 +171,86 @@ namespace GE {
 		fenceMr->setScale(1.0f, 1.0f, 1.0f);
 		fenceMr->setTexture(fenceTex);
 
+		well = new Model();
+		std::cout << "Attempting to laod model from path: .//assets/WellModel.obj" << std::endl;
+		bool result4 = well->loadFromFile(".//assets/WellModel.obj");
+
+		wellTex = new Texture(".//assets/StoneTexture.png");
+		wellMr = new ModelRenderer();
+
+		wellMr->init();
+		wellMr->setPos(30.0f, 3.1f, 70.0f);
+		wellMr->setTexture(wellTex);
+
+		bucket = new Model();
+		std::cout << "Attempting to laod model from path: .//assets/Bucket.obj" << std::endl;
+		bool result5 = bucket->loadFromFile(".//assets/Bucket.obj");
+
+		bucketTex = new Texture(".//assets/Wood.png");
+		bucketMr = new ModelRenderer();
+
+		bucketMr->init();
+		bucketMr->setPos(32.5f, 2.5f, 70.0f);
+		bucketMr->setScale(0.5f, 0.5f, 0.5f);
+		bucketMr->setTexture(bucketTex);
+
+		lantern = new Model();
+		std::cout << "Attempting to laod model from path: .//assets/Lantern.obj" << std::endl;
+		bool result6 = lantern->loadFromFile(".//assets/Lantern.obj");
+
+		lanternTex = new Texture(".//assets/StoneTexture.png");
+		lanternMr = new ModelRenderer();
+		lanternMr2 = new ModelRenderer();
+		lanternMr3 = new ModelRenderer();
+		lanternMr4 = new ModelRenderer();
+		lanternMr5 = new ModelRenderer();
+		lanternMr6 = new ModelRenderer();
+		lanternMr7 = new ModelRenderer();
+		lanternMr8 = new ModelRenderer();
+
+		lanternMr->init();
+		lanternMr->setPos(48.0f, 2.0f, 67.0f);
+		lanternMr->setScale(0.8f, 0.8f, 0.8f);
+		lanternMr->setTexture(lanternTex);
+
+		lanternMr2->init();
+		lanternMr2->setPos(48.0f, 1.8f, 62.5f);
+		lanternMr2->setScale(0.8f, 0.8f, 0.8f);
+		lanternMr2->setTexture(lanternTex);
+
+		lanternMr3->init();
+		lanternMr3->setPos(48.0f, 1.8f, 57.0f);
+		lanternMr3->setScale(0.8f, 0.8f, 0.8f);
+		lanternMr3->setTexture(lanternTex);
+
+		lanternMr4->init();
+		lanternMr4->setPos(48.0f, 1.8f, 52.5f);
+		lanternMr4->setScale(0.8f, 0.8f, 0.8f);
+		lanternMr4->setTexture(lanternTex);
+
+		lanternMr5->init();
+		lanternMr5->setPos(42.0f, 1.8f, 55.5f);
+		lanternMr5->setScale(0.8f, 0.8f, 0.8f);
+		lanternMr5->setTexture(lanternTex);
+
+		lanternMr6->init();
+		lanternMr6->setPos(42.0f, 1.8f, 52.5f);
+		lanternMr6->setScale(0.8f, 0.8f, 0.8f);
+		lanternMr6->setTexture(lanternTex);
+
+		lanternMr7->init();
+		lanternMr7->setPos(42.0f, 1.8f, 63.5f);
+		lanternMr7->setScale(0.8f, 0.8f, 0.8f);
+		lanternMr7->setTexture(lanternTex);
+
+		lanternMr8->init();
+		lanternMr8->setPos(42.0f, 1.8f, 60.5f);
+		lanternMr8->setScale(0.8f, 0.8f, 0.8f);
+		lanternMr8->setTexture(lanternTex);
+
 		skybox = new SkyboxRenderer(".//assets/yonder_ft.jpg", ".//assets/yonder_bk.jpg", ".//assets/yonder_lf.jpg", ".//assets/yonder_rt.jpg", ".//assets/yonder_up.jpg", ".//assets/yonder_dn.jpg");
 
-		bbTex = new Texture(".//assets/tree.png");
+		bbTex = new Texture(".//assets/Tree1.png");
 
 		bb = new Billboard(bbTex);
 
@@ -186,6 +263,19 @@ namespace GE {
 
 		bbr->init();
 
+		bbTex1 = new Texture(".//assets/Tree2.png");
+
+		bb1 = new Billboard(bbTex1);
+
+		bb1->setScaleX(10.f);
+		bb1->setScaleY(10.f);
+
+		bb1->setZ(-55.0f);
+
+		bbr1 = new BillboardRenderer();
+
+		bbr1->init();
+
 		gr = new GUIRenderer();
 
 		gr->init(w, h);
@@ -194,11 +284,11 @@ namespace GE {
 
 		Texture* miniMapTex = new Texture(".//assets/terrain-texture-mini-map.png");
 
-		miniMapImg = new GUIImage(0, 0, miniMapTex);
+		miniMapImg = new GUIImage(0, 0, miniMapTex, 10);
 
 		Texture* miniMapPlayerTex = new Texture(".//assets/Arrow-New.png");
 
-		miniMapPlayerImg = new GUIImage(0, 0, miniMapPlayerTex);
+		miniMapPlayerImg = new GUIImage(0, 0, miniMapPlayerTex, 5);
 
 		last_time = current_time = SDL_GetTicks();
 
@@ -236,9 +326,14 @@ namespace GE {
 
 		std::vector<InstancePosRotScale> instances;
 
-		const int num_houses = 4;
+		const int num_houses = 3;
 		for (int count = 0; count < num_houses; count++) {
-			instances.push_back(InstancePosRotScale{ 0.0f, 0.0f, count * 10.0f + 35.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f });
+			instances.push_back(InstancePosRotScale{ 50.0f, 1.0f, count * 10.0f + 50.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f });
+		}
+
+		const int num_houses2 = 2;
+		for (int count = 0; count < num_houses; count++) {
+			instances.push_back(InstancePosRotScale{ 40.0f, 1.5f, count * 8.0f + 50.0f, 0.0f, 180.0f, 0.0f, 0.5f, 0.5f, 0.5f });
 		}
 
 		ir->setInstanceData(instances);
@@ -442,7 +537,18 @@ namespace GE {
 		shipMr->draw(cam, shipM);
 		fenceMr->draw(cam, fenceM);
 		houseMr->draw(cam, house1M);
+		wellMr->draw(cam, well);
+		bucketMr->draw(cam, bucket);
+		lanternMr->draw(cam, lantern);
+		lanternMr2->draw(cam, lantern);
+		lanternMr3->draw(cam, lantern);
+		lanternMr4->draw(cam, lantern);
+		lanternMr5->draw(cam, lantern);
+		lanternMr6->draw(cam, lantern);
+		lanternMr7->draw(cam, lantern);
+		lanternMr8->draw(cam, lantern);
 		bbr->draw(bb, cam);
+		bbr1->draw(bb1, cam);
 		ir->drawInstanced(cam, house1M);
 
 		quadModelRenderer->draw(cam, quadModel);
@@ -479,6 +585,12 @@ namespace GE {
 
 		delete fenceM;
 		delete fenceMr;
+		delete well;
+		delete wellMr;
+		delete bucket;
+		delete bucketMr;
+		delete lantern;
+		delete lanternMr;
 
 		delete house1M;
 		delete houseMr;

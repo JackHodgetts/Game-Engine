@@ -88,12 +88,13 @@ namespace GE {
 		Texture* tex;
 
 		int xPos, yPos;
+
 	};
 
 	// Thin wrapper around a Texture object for a GUI image
 	class GUIImage {
 	public:
-		GUIImage(int x, int y, Texture* tex) {
+		GUIImage(int x, int y, Texture* tex, int s) {
 			xPos = x;
 			yPos = y;
 

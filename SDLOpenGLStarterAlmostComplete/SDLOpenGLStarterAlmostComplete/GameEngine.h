@@ -57,11 +57,25 @@ namespace GE {
 		Model* shipM;
 		Model* fenceM;
 		Model* house1M;
+		Model* well;
+		Model* bucket;
+		Model* lantern;
 
 		//Model Renderers
 		ModelRenderer* shipMr;
 		ModelRenderer* fenceMr;
 		ModelRenderer* houseMr;
+		ModelRenderer* wellMr;
+		ModelRenderer* bucketMr;
+
+		ModelRenderer* lanternMr;
+		ModelRenderer* lanternMr2;
+		ModelRenderer* lanternMr3;
+		ModelRenderer* lanternMr4;
+		ModelRenderer* lanternMr5;
+		ModelRenderer* lanternMr6;
+		ModelRenderer* lanternMr7;
+		ModelRenderer* lanternMr8;
 
 		//Terrain
 		Terrain* terrain;
@@ -72,6 +86,9 @@ namespace GE {
 		Texture* shipTex;
 		Texture* fenceTex;
 		Texture* houseTex;
+		Texture* wellTex;
+		Texture* bucketTex;
+		Texture* lanternTex;
 
 		//SkyBox
 		SkyboxRenderer* skybox;
@@ -91,8 +108,26 @@ namespace GE {
 		Billboard* bb;
 		BillboardRenderer* bbr;
 
+		Texture* bbTex1;
+		Billboard* bb1;
+		BillboardRenderer* bbr1;
+
+		Texture* bbTex2;
+		Billboard* bb2;
+		BillboardRenderer* bbr2;
+
+		Texture* bbTex3;
+		Billboard* bb3;
+		BillboardRenderer* bbr3;
+
+		Texture* bbTex4;
+		Billboard* bb4;
+		BillboardRenderer* bbr4;
+
 		//Instance Renderer
 		InstancedRenderer* ir;
+		InstancedRenderer* ir2;
+		InstancedRenderer* ir3;
 
 		//FontRenderer
 		FontRendererFT* fontFT;
