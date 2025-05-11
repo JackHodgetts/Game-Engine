@@ -530,7 +530,7 @@ namespace GE {
 
 		const int num_ricebase = 2;
 		for (int count = 0; count < num_ricebase; count++) {
-			riceinstances.push_back(InstancePosRotScale{ 40.0f, 1.5f, count * 5.0f + 20.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f });
+			riceinstances.push_back(InstancePosRotScale{ 70.0f, 1.0f, count * 5.0f + 45.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f });
 		}
 
 		ir->setInstanceData(instances);
@@ -745,17 +745,17 @@ namespace GE {
 		lanternMr6->draw(cam, lantern);
 		lanternMr7->draw(cam, lantern);
 		lanternMr8->draw(cam, lantern);
-		bbr->draw(bb, cam);
-		bbr1->draw(bb1, cam);
-		bbr2->draw(bb2, cam);
-		bbr3->draw(bb3, cam);
-		bbr4->draw(bb4, cam);
-		bbr5->draw(bb5, cam);
-		bbr6->draw(bb6, cam);
-		bbr7->draw(bb7, cam);
-		bbr8->draw(bb8, cam);
-		bbr9->draw(bb9, cam);
-		bbr10->draw(bb10, cam);
+		//bbr->draw(bb, cam);
+		//bbr1->draw(bb1, cam);
+		//bbr2->draw(bb2, cam);
+		//bbr3->draw(bb3, cam);
+		//bbr4->draw(bb4, cam);
+		//bbr5->draw(bb5, cam);
+		//bbr6->draw(bb6, cam);
+		//bbr7->draw(bb7, cam);
+		//bbr8->draw(bb8, cam);
+		//bbr9->draw(bb9, cam);
+		//bbr10->draw(bb10, cam);
 		ir->drawInstanced(cam, house1M);
 		ir2->drawInstanced(cam, riceBase);
 
