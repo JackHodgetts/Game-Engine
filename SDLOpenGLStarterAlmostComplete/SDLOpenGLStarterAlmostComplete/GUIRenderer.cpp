@@ -170,6 +170,93 @@ namespace GE {
 		glDisable(GL_BLEND);
 	}
 
+	void GUIRenderer::drawRotatedTexture(int x, int y, Texture* tex, float rotationAngleDegrees)
+	{
+		// Convert the rotation angle from degrees to radians
+		float rotationAngle = glm::radians(rotationAngleDegrees);
+
+		// Get the width and height of the texture
+		int texW = tex->getWidth();
+		int texH = tex->getHeight();
+
+		// Define the quad for the texture (using 2 triangles)
+		Vertex textQuad[] = {
+			Vertex(x, y, 0.0f, 0.0f, 1.0f),               // Bottom-left
+			Vertex(x, y + texH, 0.0f, 0.0f, 0.0f),       // Top-left
+			Vertex(x + texW, y + texH, 0.0f, 1.0f, 0.0f), // Top-right
+
+			Vertex(x + texW, y + texH, 0.0f, 1.0f, 0.0f), // Top-right
+			Vertex(x + texW, y, 0.0f, 1.0f, 1.0f),       // Bottom-right
+			Vertex(x, y, 0.0f, 0.0f, 1.0f),               // Bottom-left
+		};
+
+		// Calculate the center of the texture to get the pivot point for rotation
+		glm::vec2 center(x + texW / 2.0f, y + texH / 2.0f);
+
+		// Create a rotation matrix that rotates around the center of the texture
+		glm::mat4 rotationMat = glm::mat4(1.0f);
+		rotationMat = glm::translate(rotationMat, glm::vec3(center, 0.0f)); // Translate to center
+		rotationMat = glm::rotate(rotationMat, rotationAngle, glm::vec3(0.0f, 0.0f, 1.0f)); // Apply rotation
+		rotationMat = glm::translate(rotationMat, glm::vec3(-center, 0.0f)); // Translate back
+
+		// Apply the rotation to each vertex in the quad
+		for (int i = 0; i < 6; ++i) {
+			glm::vec4 rotatedPosition = rotationMat * glm::vec4(textQuad[i].x, textQuad[i].y, textQuad[i].z, 1.0f);
+			textQuad[i].x = rotatedPosition.x;
+			textQuad[i].y = rotatedPosition.y;
+		}
+
+		// Create the Vertex Buffer Object for the quad
+		GLuint vboTextQuad;
+		glGenBuffers(1, &vboTextQuad);
+		glBindBuffer(GL_ARRAY_BUFFER, vboTextQuad);
+
+		// Upload the VBO to the gpu
+		glBufferData(GL_ARRAY_BUFFER, sizeof(textQuad), textQuad, GL_STATIC_DRAW);
+
+		// Enable alpha blending and disable depth testing
+		glEnable(GL_BLEND);
+		glDisable(GL_DEPTH_TEST);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+		// Use the shader program for rendering
+		glUseProgram(programId);
+
+		// Set the projection matrix uniform for the shader
+		glUniformMatrix4fv(projectionUniformId, 1, GL_FALSE, glm::value_ptr(projectionMat));
+
+		// Bind and set up vertex attribute pointers
+		glEnableVertexAttribArray(vertexLocation);
+		glBindBuffer(GL_ARRAY_BUFFER, vboTextQuad);
+		glVertexAttribPointer(vertexLocation, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, x));
+
+		glEnableVertexAttribArray(vertexUVLocation);
+		glVertexAttribPointer(vertexUVLocation, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, u));
+
+		// Bind the texture and set the texture sampler
+		glActiveTexture(GL_TEXTURE0);
+		glUniform1i(samplerId, 0);
+		glBindTexture(GL_TEXTURE_2D, tex->getTextureName());
+
+		// Draw the quad
+		glDrawArrays(GL_TRIANGLES, 0, 6);
+
+		// Unbind texture and other cleanup stuff
+		glBindTexture(GL_TEXTURE_2D, 0);
+		glDisableVertexAttribArray(vertexLocation);
+		glDisableVertexAttribArray(vertexUVLocation);
+
+		// Unselect the shader program
+		glUseProgram(0);
+
+		// Delete VBO from memory
+		glDeleteBuffers(1, &vboTextQuad);
+
+		// Re-enable depth testing and disable alpha blending
+		glEnable(GL_DEPTH_TEST);
+		glDisable(GL_BLEND);
+	}
+
 	void GUIRenderer::destroy()
 	{
 		glDeleteProgram(programId);

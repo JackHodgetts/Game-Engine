@@ -53,9 +53,15 @@ namespace GE {
 			return textureName;
 		}
 
+		bool isLoadedSuccessfully() const {
+			return isLoaded; 
+		}
+
 	private:
 
 		void loadTexture(std::string filename);
+
+		bool isLoaded = false;
 
 	private:
 

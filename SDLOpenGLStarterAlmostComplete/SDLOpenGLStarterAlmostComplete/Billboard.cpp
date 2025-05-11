@@ -87,11 +87,19 @@ namespace GE {
 		// No rotation as going to look down the z axis
 		glm::mat4 transformationMat = glm::mat4(1.0f);
 
-		// Scale, only need x and y
-		transformationMat = glm::scale(transformationMat, glm::vec3(b->getScaleX(), b->getScaleY(), 0.0f));
+		glm::vec3 pos(b->getX(), b->getY(), b->getZ());
 
-		// Position in world
-		transformationMat = glm::translate(transformationMat, glm::vec3(b->getX(), b->getY(), b->getZ()));
+		// Translate to position
+		transformationMat = glm::translate(transformationMat, pos);
+
+		// Billboard rotation (Y-axis to face camera)
+		glm::vec3 camPos = cam->getPos();
+		glm::vec3 dir = glm::normalize(glm::vec3(camPos.x - pos.x, 0.0f, camPos.z - pos.z));
+		float angle = atan2(dir.x, dir.z);
+		transformationMat = glm::rotate(transformationMat, angle, glm::vec3(0.0f, 1.0f, 0.0f));
+
+		// Scale
+		transformationMat = glm::scale(transformationMat, glm::vec3(b->getScaleX(), b->getScaleY(), 1.0f));
 
 		// Render object in the same way as a regular model
 		// Get the view and projection matrices

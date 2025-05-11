@@ -173,6 +173,8 @@ namespace GE {
 			drawTexture(guiImg->getX(), guiImg->getY(), guiImg->getTexture());
 		}
 
+		void drawRotatedTexture(int x, int y, Texture* tex, float angle);
+
 		// Shutdown
 		void destroy();
 

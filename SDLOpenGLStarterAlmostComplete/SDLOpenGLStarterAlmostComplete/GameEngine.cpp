@@ -243,30 +243,213 @@ namespace GE {
 		skybox = new SkyboxRenderer(".//assets/yonder_ft.jpg", ".//assets/yonder_bk.jpg", ".//assets/yonder_lf.jpg", ".//assets/yonder_rt.jpg", ".//assets/yonder_up.jpg", ".//assets/yonder_dn.jpg");
 
 		bbTex = new Texture(".//assets/Tree1.png");
+		if (!bbTex->isLoadedSuccessfully()) {
+			std::cerr << "Texture Tree1.png failed to load!" << std::endl;
+		}
+		else {
+			std::cerr << "Texture Tree1.png loaded correctly" << std::endl;
+		}
 
 		bb = new Billboard(bbTex);
 
 		bb->setScaleX(10.f);
 		bb->setScaleY(10.f);
 
-		bb->setZ(-50.0f);
+		bb->setX(50.0f);
+		bb->setZ(80.0f);
+		bb->setY(1.0f);
 
 		bbr = new BillboardRenderer();
 
 		bbr->init();
 
 		bbTex1 = new Texture(".//assets/Tree2.png");
+		if (!bbTex1->isLoadedSuccessfully()) {
+			std::cerr << "Texture Tree2.png failed to load!" << std::endl;
+		}
+		else {
+			std::cerr << "Texture Tree2.png loaded correctly" << std::endl;
+		}
 
 		bb1 = new Billboard(bbTex1);
 
 		bb1->setScaleX(10.f);
 		bb1->setScaleY(10.f);
 
-		bb1->setZ(-55.0f);
-
+		bb1->setX(75.0f);
+		bb1->setZ(70.0f);
+		
 		bbr1 = new BillboardRenderer();
 
 		bbr1->init();
+
+		bbTex2 = new Texture(".//assets/Tree3.png");
+		if (!bbTex2->isLoadedSuccessfully()) {
+			std::cerr << "Texture Tree3.png failed to load!" << std::endl;
+		}
+		else {
+			std::cerr << "Texture Tree3.png loaded correctly" << std::endl;
+		}
+
+		bb2 = new Billboard(bbTex2);
+
+		bb2->setScaleX(10.f);
+		bb2->setScaleY(10.f);
+
+		bb2->setX(30.0f);
+		bb2->setZ(80.0f);
+		bb2->setY(1.0f);
+
+		bbr2 = new BillboardRenderer();
+
+		bbr2->init();
+
+		bbTex3 = new Texture(".//assets/Tree4.png");
+		if (!bbTex3->isLoadedSuccessfully()) {
+			std::cerr << "Texture Tree4.png failed to load!" << std::endl;
+		}
+		else {
+			std::cerr << "Texture Tree4.png loaded correctly" << std::endl;
+		}
+
+		bb3 = new Billboard(bbTex3);
+
+		bb3->setScaleX(10.f);
+		bb3->setScaleY(10.f);
+
+		bb3->setX(35.0f);
+		bb3->setZ(65.0f);
+		bb3->setY(1.0f);
+
+		bbr3 = new BillboardRenderer();
+
+		bbr3->init();
+
+		bbTex4 = new Texture(".//assets/Tree5.png");
+		if (!bbTex4->isLoadedSuccessfully()) {
+			std::cerr << "Texture Tree5.png failed to load!" << std::endl;
+		}
+		else {
+			std::cerr << "Texture Tree5.png loaded correctly" << std::endl;
+		}
+
+		bb4 = new Billboard(bbTex4);
+
+		bb4->setScaleX(10.f);
+		bb4->setScaleY(10.f);
+
+		bb4->setX(30.0f);
+		bb4->setZ(40.0f);
+		bb4->setY(1.0f);
+
+		bbr4 = new BillboardRenderer();
+
+		bbr4->init();
+
+		bbTex5 = new Texture(".//assets/Tree1.png");
+		if (!bbTex5->isLoadedSuccessfully()) {
+			std::cerr << "Texture Tree6.png failed to load!" << std::endl;
+		}
+		else {
+			std::cerr << "Texture Tree6.png loaded correctly" << std::endl;
+		}
+
+		bb5 = new Billboard(bbTex5);
+		bb5->setScaleX(10.f);
+		bb5->setScaleY(10.f);
+		bb5->setX(25.0f);
+		bb5->setZ(55.0f);
+		bb5->setY(3.0f);
+
+		bbr5 = new BillboardRenderer();
+		bbr5->init();
+
+		bbTex6 = new Texture(".//assets/Tree3.png");
+		if (!bbTex6->isLoadedSuccessfully()) {
+			std::cerr << "Texture Tree7.png failed to load!" << std::endl;
+		}
+		else {
+			std::cerr << "Texture Tree7.png loaded correctly" << std::endl;
+		}
+
+		bb6 = new Billboard(bbTex6);
+		bb6->setScaleX(10.f);
+		bb6->setScaleY(10.f);
+		bb6->setX(80.0f);
+		bb6->setZ(65.0f);
+
+		bbr6 = new BillboardRenderer();
+		bbr6->init();
+
+		bbTex7 = new Texture(".//assets/Tree2.png");
+		if (!bbTex7->isLoadedSuccessfully()) {
+			std::cerr << "Texture Tree8.png failed to load!" << std::endl;
+		}
+		else {
+			std::cerr << "Texture Tree8.png loaded correctly" << std::endl;
+		}
+
+		bb7 = new Billboard(bbTex7);
+		bb7->setScaleX(10.f);
+		bb7->setScaleY(10.f);
+		bb7->setX(60.0f);
+		bb7->setZ(75.0f);
+		bb7->setY(1.0f);
+
+		bbr7 = new BillboardRenderer();
+		bbr7->init();
+
+		bbTex8 = new Texture(".//assets/Tree5.png");
+		if (!bbTex8->isLoadedSuccessfully()) {
+			std::cerr << "Texture Tree9.png failed to load!" << std::endl;
+		}
+		else {
+			std::cerr << "Texture Tree9.png loaded correctly" << std::endl;
+		}
+
+		bb8 = new Billboard(bbTex8);
+		bb8->setScaleX(10.f);
+		bb8->setScaleY(10.f);
+		bb8->setX(45.0f);
+		bb8->setZ(35.0f);
+
+		bbr8 = new BillboardRenderer();
+		bbr8->init();
+
+		bbTex9 = new Texture(".//assets/Tree4.png");
+		if (!bbTex9->isLoadedSuccessfully()) {
+			std::cerr << "Texture Tree10.png failed to load!" << std::endl;
+		}
+		else {
+			std::cerr << "Texture Tree10.png loaded correctly" << std::endl;
+		}
+
+		bb9 = new Billboard(bbTex9);
+		bb9->setScaleX(10.f);
+		bb9->setScaleY(10.f);
+		bb9->setX(60.0f);
+		bb9->setZ(50.0f);
+
+		bbr9 = new BillboardRenderer();
+		bbr9->init();
+
+		bbTex10 = new Texture(".//assets/Tree2.png");
+		if (!bbTex10->isLoadedSuccessfully()) {
+			std::cerr << "Texture Tree11.png failed to load!" << std::endl;
+		}
+		else {
+			std::cerr << "Texture Tree11.png loaded correctly" << std::endl;
+		}
+
+		bb10 = new Billboard(bbTex10);
+		bb10->setScaleX(10.f);
+		bb10->setScaleY(10.f);
+		bb10->setX(60.0f);
+		bb10->setZ(50.0f);
+
+		bbr10 = new BillboardRenderer();
+		bbr10->init();
+
 
 		gr = new GUIRenderer();
 
@@ -278,9 +461,13 @@ namespace GE {
 
 		miniMapImg = new GUIImage(0, 0, miniMapTex, 10);
 
-		Texture* miniMapPlayerTex = new Texture(".//assets/Arrow-New.png");
+		miniMapPlayerTexture = new Texture(".//assets/Arrow-New.png");
 
-		miniMapPlayerImg = new GUIImage(0, 0, miniMapPlayerTex, 5);
+		miniMapPlayerImg = new GUIImage(0, 0, miniMapPlayerTexture, 5);
+
+		//float playerRotation = cam->getYaw();
+
+		//gr->drawRotatedTexture(miniMapPlayerImg->getX(), miniMapPlayerImg->getY(), miniMapPlayerTex, playerRotation);
 
 		last_time = current_time = SDL_GetTicks();
 
@@ -318,6 +505,7 @@ namespace GE {
 		riceBase = new Model();
 		std::cout << "Attempting to load model from path: .//assets/RiceBase.obj" << std::endl;
 		bool ricebaseTest = riceBase->loadFromFile(".//assets/RiceBase.obj");
+		std::cout << "Attempting to load Texture from path: .//assets/Grass.png" << std::endl;
 		riceBaseTex = new Texture(".//assets/Grass.png");
 
 		ir->init();
@@ -342,7 +530,7 @@ namespace GE {
 
 		const int num_ricebase = 2;
 		for (int count = 0; count < num_ricebase; count++) {
-			instances.push_back(InstancePosRotScale{ 40.0f, 1.5f, count * 5.0f + 20.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f });
+			riceinstances.push_back(InstancePosRotScale{ 40.0f, 1.5f, count * 5.0f + 20.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f });
 		}
 
 		ir->setInstanceData(instances);
@@ -559,6 +747,15 @@ namespace GE {
 		lanternMr8->draw(cam, lantern);
 		bbr->draw(bb, cam);
 		bbr1->draw(bb1, cam);
+		bbr2->draw(bb2, cam);
+		bbr3->draw(bb3, cam);
+		bbr4->draw(bb4, cam);
+		bbr5->draw(bb5, cam);
+		bbr6->draw(bb6, cam);
+		bbr7->draw(bb7, cam);
+		bbr8->draw(bb8, cam);
+		bbr9->draw(bb9, cam);
+		bbr10->draw(bb10, cam);
 		ir->drawInstanced(cam, house1M);
 		ir2->drawInstanced(cam, riceBase);
 
@@ -568,7 +765,10 @@ namespace GE {
 
 		gr->drawImage(miniMapImg);
 		gr->drawText(FPSMsg);
-		gr->drawImage(miniMapPlayerImg);
+
+		float playerRotation = cam->getYaw();
+
+		gr->drawRotatedTexture(miniMapPlayerImg->getX(), miniMapPlayerImg->getY(), miniMapPlayerTexture, playerRotation);
 
 		SDL_GL_SwapWindow(window);
 

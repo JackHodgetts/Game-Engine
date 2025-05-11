@@ -13,6 +13,7 @@ namespace GE {
 		width = surfaceImage->w;
 		height = surfaceImage->h;
 
+		isLoaded = true;
 
 		format = surfaceImage->format->format;
 

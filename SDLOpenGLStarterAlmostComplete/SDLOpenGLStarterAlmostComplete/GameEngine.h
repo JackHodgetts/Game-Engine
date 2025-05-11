@@ -93,6 +93,8 @@ namespace GE {
 		Texture* lanternTex;
 		Texture* riceBaseTex;
 
+		Texture* miniMapPlayerTexture;
+
 		//SkyBox
 		SkyboxRenderer* skybox;
 
@@ -126,6 +128,30 @@ namespace GE {
 		Texture* bbTex4;
 		Billboard* bb4;
 		BillboardRenderer* bbr4;
+
+		Texture* bbTex5;
+		Billboard* bb5;
+		BillboardRenderer* bbr5;
+
+		Texture* bbTex6;
+		Billboard* bb6;
+		BillboardRenderer* bbr6;
+
+		Texture* bbTex7;
+		Billboard* bb7;
+		BillboardRenderer* bbr7;
+
+		Texture* bbTex8;
+		Billboard* bb8;
+		BillboardRenderer* bbr8;
+
+		Texture* bbTex9;
+		Billboard* bb9;
+		BillboardRenderer* bbr9;
+
+		Texture* bbTex10;
+		Billboard* bb10;
+		BillboardRenderer* bbr10;
 
 		//Instance Renderer
 		InstancedRenderer* ir;
