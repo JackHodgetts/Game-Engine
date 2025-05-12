@@ -416,23 +416,6 @@ namespace GE {
 		bbr8 = new BillboardRenderer();
 		bbr8->init();
 
-		bbTex9 = new Texture(".//assets/Tree4.png");
-		if (!bbTex9->isLoadedSuccessfully()) {
-			std::cerr << "Texture Tree10.png failed to load!" << std::endl;
-		}
-		else {
-			std::cerr << "Texture Tree10.png loaded correctly" << std::endl;
-		}
-
-		bb9 = new Billboard(bbTex9);
-		bb9->setScaleX(10.f);
-		bb9->setScaleY(10.f);
-		bb9->setX(60.0f);
-		bb9->setZ(50.0f);
-
-		bbr9 = new BillboardRenderer();
-		bbr9->init();
-
 		bbTex10 = new Texture(".//assets/Tree2.png");
 		if (!bbTex10->isLoadedSuccessfully()) {
 			std::cerr << "Texture Tree11.png failed to load!" << std::endl;
@@ -464,10 +447,6 @@ namespace GE {
 		miniMapPlayerTexture = new Texture(".//assets/Arrow-New.png");
 
 		miniMapPlayerImg = new GUIImage(0, 0, miniMapPlayerTexture, 5);
-
-		//float playerRotation = cam->getYaw();
-
-		//gr->drawRotatedTexture(miniMapPlayerImg->getX(), miniMapPlayerImg->getY(), miniMapPlayerTex, playerRotation);
 
 		last_time = current_time = SDL_GetTicks();
 
@@ -745,17 +724,16 @@ namespace GE {
 		lanternMr6->draw(cam, lantern);
 		lanternMr7->draw(cam, lantern);
 		lanternMr8->draw(cam, lantern);
-		//bbr->draw(bb, cam);
-		//bbr1->draw(bb1, cam);
-		//bbr2->draw(bb2, cam);
-		//bbr3->draw(bb3, cam);
-		//bbr4->draw(bb4, cam);
-		//bbr5->draw(bb5, cam);
-		//bbr6->draw(bb6, cam);
-		//bbr7->draw(bb7, cam);
-		//bbr8->draw(bb8, cam);
-		//bbr9->draw(bb9, cam);
-		//bbr10->draw(bb10, cam);
+		bbr->draw(bb, cam);
+		bbr1->draw(bb1, cam);
+		bbr2->draw(bb2, cam);
+		bbr3->draw(bb3, cam);
+		bbr4->draw(bb4, cam);
+		bbr5->draw(bb5, cam);
+		bbr6->draw(bb6, cam);
+		bbr7->draw(bb7, cam);
+		bbr8->draw(bb8, cam);
+		bbr10->draw(bb10, cam);
 		ir->drawInstanced(cam, house1M);
 		ir2->drawInstanced(cam, riceBase);
 
