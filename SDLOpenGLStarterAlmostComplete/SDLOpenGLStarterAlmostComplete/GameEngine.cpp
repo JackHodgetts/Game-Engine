@@ -159,9 +159,92 @@ namespace GE {
 
 		fenceMr->init();
 
-		fenceMr->setPos(0.0f, 5.0f, -20.0f);
+		fenceMr->setPos(70.0f, 1.0f, 40.0f);
 		fenceMr->setScale(1.0f, 1.0f, 1.0f);
+		fenceMr->setRotation(0.0f, 70.0f, 0.0f);
 		fenceMr->setTexture(fenceTex);
+
+		fenceMr2 = new ModelRenderer();
+
+		fenceMr2->init();
+
+		fenceMr2->setPos(74.0f, 1.0f, 40.0f);
+		fenceMr2->setScale(1.0f, 1.0f, 1.0f);
+		fenceMr2->setRotation(0.0f, -20.0f, 0.0f);
+		fenceMr2->setTexture(fenceTex);
+
+		fenceMr3 = new ModelRenderer();
+
+		fenceMr3->init();
+
+		fenceMr3->setPos(66.0f, 1.0f, 40.0f);
+		fenceMr3->setScale(1.0f, 1.0f, 1.0f);
+		fenceMr3->setRotation(0.0f, 70.0f, 0.0f);
+		fenceMr3->setTexture(fenceTex);
+
+		fenceMr4 = new ModelRenderer();
+
+		fenceMr4->init();
+
+		fenceMr4->setPos(74.0f, 1.0f, 44.0f);
+		fenceMr4->setScale(1.0f, 1.0f, 1.0f);
+		fenceMr4->setRotation(0.0f, -20.0f, 0.0f);
+		fenceMr4->setTexture(fenceTex);
+
+		fenceMr5 = new ModelRenderer();
+
+		fenceMr5->init();
+
+		fenceMr5->setPos(74.0f, 1.0f, 48.0f);
+		fenceMr5->setScale(1.0f, 1.0f, 1.0f);
+		fenceMr5->setRotation(0.0f, -20.0f, 0.0f);
+		fenceMr5->setTexture(fenceTex);
+
+		fenceMr6 = new ModelRenderer();
+
+		fenceMr6->init();
+
+		fenceMr6->setPos(66.0f, 1.0f, 40.0f);
+		fenceMr6->setScale(1.0f, 1.0f, 1.0f);
+		fenceMr6->setRotation(0.0f, -20.0f, 0.0f);
+		fenceMr6->setTexture(fenceTex);
+		
+		fenceMr7 = new ModelRenderer();
+
+		fenceMr7->init();
+
+		fenceMr7->setPos(66.0f, 1.0f, 44.0f);
+		fenceMr7->setScale(1.0f, 1.0f, 1.0f);
+		fenceMr7->setRotation(0.0f, -20.0f, 0.0f);
+		fenceMr7->setTexture(fenceTex);
+
+		fenceMr8 = new ModelRenderer();
+
+		fenceMr8->init();
+
+		fenceMr8->setPos(66.0f, 1.0f, 48.0f);
+		fenceMr8->setScale(1.0f, 1.0f, 1.0f);
+		fenceMr8->setRotation(0.0f, -20.0f, 0.0f);
+		fenceMr8->setTexture(fenceTex);
+
+		fenceMr9 = new ModelRenderer();
+
+		fenceMr9->init();
+
+		fenceMr9->setPos(70.0f, 1.0f, 52.0f);
+		fenceMr9->setScale(1.0f, 1.0f, 1.0f);
+		fenceMr9->setRotation(0.0f, 70.0f, 0.0f);
+		fenceMr9->setTexture(fenceTex);
+
+		fenceMr10 = new ModelRenderer();
+
+		fenceMr10->init();
+
+		fenceMr10->setPos(66.0f, 1.0f, 52.0f);
+		fenceMr10->setScale(1.0f, 1.0f, 1.0f);
+		fenceMr10->setRotation(0.0f, 70.0f, 0.0f);
+		fenceMr10->setTexture(fenceTex);
+
 
 		well = new Model();
 		std::cout << "Attempting to laod model from path: .//assets/WellModel.obj" << std::endl;
@@ -493,6 +576,14 @@ namespace GE {
 		ir2->init();
 		ir2->setTexture(riceBaseTex);
 
+		rice = new Model();
+		bool riceTest = rice->loadFromFile(".//assets/Rice.obj");
+		riceTex = new Texture(".//assets/RiceTexture.png");
+
+		ir3->init();
+		ir3->setTexture(riceTex);
+
+
 		std::vector<InstancePosRotScale> instances;
 
 		const int num_houses = 3;
@@ -505,15 +596,23 @@ namespace GE {
 			instances.push_back(InstancePosRotScale{ 40.0f, 1.5f, count * 8.0f + 50.0f, 0.0f, 180.0f, 0.0f, 0.5f, 0.5f, 0.5f });
 		}
 
+		std::vector<InstancePosRotScale> ricebaseinstances;
+
+		const int num_riceBbase = 2;
+		for (int count = 0; count < num_riceBbase; count++) {
+			ricebaseinstances.push_back(InstancePosRotScale{ 70.0f, 1.0f, count * 5.0f + 43.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f });
+		}
+
 		std::vector<InstancePosRotScale> riceinstances;
 
 		const int num_ricebase = 2;
 		for (int count = 0; count < num_ricebase; count++) {
-			riceinstances.push_back(InstancePosRotScale{ 70.0f, 1.0f, count * 5.0f + 45.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f });
+			riceinstances.push_back(InstancePosRotScale{ 70.0f, 1.0f, count * 5.0f + 43.0f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f });
 		}
 
 		ir->setInstanceData(instances);
-		ir2->setInstanceData(riceinstances);
+		ir2->setInstanceData(ricebaseinstances);
+		ir3->setInstanceData(riceinstances);
 
 		// Got this far then must have been successful setting up SDL and OpenGL
 		return true;
@@ -713,6 +812,15 @@ namespace GE {
 		mrTerrain->draw(cam, terrain);
 		shipMr->draw(cam, shipM);
 		fenceMr->draw(cam, fenceM);
+		fenceMr2->draw(cam, fenceM);
+		fenceMr3->draw(cam, fenceM);
+		fenceMr4->draw(cam, fenceM);
+		fenceMr5->draw(cam, fenceM);
+		fenceMr6->draw(cam, fenceM);
+		fenceMr7->draw(cam, fenceM);
+		fenceMr8->draw(cam, fenceM);
+		fenceMr9->draw(cam, fenceM);
+		fenceMr10->draw(cam, fenceM);
 		houseMr->draw(cam, house1M);
 		wellMr->draw(cam, well);
 		bucketMr->draw(cam, bucket);
@@ -736,6 +844,7 @@ namespace GE {
 		bbr10->draw(bb10, cam);
 		ir->drawInstanced(cam, house1M);
 		ir2->drawInstanced(cam, riceBase);
+		ir3->drawInstanced(cam, rice);
 
 		quadModelRenderer->draw(cam, quadModel);
 

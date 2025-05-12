@@ -62,13 +62,24 @@ namespace GE {
 		Model* lantern;
 
 		Model* riceBase;
+		Model* rice;
 
 		//Model Renderers
 		ModelRenderer* shipMr;
-		ModelRenderer* fenceMr;
 		ModelRenderer* houseMr;
 		ModelRenderer* wellMr;
 		ModelRenderer* bucketMr;
+
+		ModelRenderer* fenceMr;
+		ModelRenderer* fenceMr2;
+		ModelRenderer* fenceMr3;
+		ModelRenderer* fenceMr4;
+		ModelRenderer* fenceMr5;
+		ModelRenderer* fenceMr6;
+		ModelRenderer* fenceMr7;
+		ModelRenderer* fenceMr8;
+		ModelRenderer* fenceMr9;
+		ModelRenderer* fenceMr10;
 
 		ModelRenderer* lanternMr;
 		ModelRenderer* lanternMr2;
@@ -92,6 +103,7 @@ namespace GE {
 		Texture* bucketTex;
 		Texture* lanternTex;
 		Texture* riceBaseTex;
+		Texture* riceTex;
 
 		Texture* miniMapPlayerTexture;
 

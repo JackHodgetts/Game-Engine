@@ -83,6 +83,8 @@ namespace GE {
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
+		glDepthMask(GL_FALSE);
+
 		// Calculate the transformation matrix for the object.  Start with the identity matrix
 		// No rotation as going to look down the z axis
 		glm::mat4 transformationMat = glm::mat4(1.0f);
@@ -135,6 +137,8 @@ namespace GE {
 
 		// Draw the model
 		glDrawArrays(GL_TRIANGLES, 0, 6);
+
+		glDepthMask(GL_TRUE);
 
 		// Unselect the attribute from the context
 		glDisableVertexAttribArray(vertexLocation);
