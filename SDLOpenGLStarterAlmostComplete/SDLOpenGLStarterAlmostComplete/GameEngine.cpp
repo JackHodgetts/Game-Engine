@@ -101,10 +101,11 @@ namespace GE {
 			glm::vec3(0.0f, 1.0f, 0.0f),
 			45.0f, w / h, 0.1f, 1000.0f);
 
-		//mirrorCam = new Camera(glm::vec3(0.0f, 0.0f, 5.0f),
-		//	glm::vec3(0.0f, 0.0f, 0.0f),
-		//	glm::vec3(0.0f, 1.0f, 0.0f),
-		//	45.0f, w / h, 0.1f, 1000.0f);
+		mirrorCam = new Camera(glm::vec3(0.0f, 0.0f, 5.0f),
+			glm::vec3(0.0f, 0.0f, 0.0f),
+			glm::vec3(0.0f, 1.0f, 0.0f),
+			45.0f, w / h, 0.1f, 1000.0f);
+
 
 		terrain = new Terrain();
 
@@ -117,22 +118,6 @@ namespace GE {
 
 		std::cout << "Terrain ModelRenderer initialized." << std::endl;
 
-		shipM = new Model();
-
-		std::cout << "Attempting to load model from path: .//assets/space_frigate_6.obj" << std::endl;
-		bool result2 = shipM->loadFromFile(".//assets/space_frigate_6.obj");
-
-		shipTex = new Texture(".//assets/space_frigate_6_color.jpg");
-		std::cout << "Attempting to load model from path: .//assets/space_frigate_6_color.jpg" << std::endl;
-
-		shipMr = new ModelRenderer();
-
-		shipMr->init();
-
-		shipMr->setPos(0.0f, 0.0f, -20.0f);
-		shipMr->setScale(0.2f, 0.2f, 0.2f);
-		shipMr->setTexture(shipTex);
-
 		house1M = new Model();
 
 		std::cout << "Attempting to load model from path: .//assets/House_1.obj" << std::endl;
@@ -142,11 +127,6 @@ namespace GE {
 		std::cout << "Attempting to load Texture from path: .//assets/house_mat_Base_Color.obj" << std::endl;
 
 		houseMr = new ModelRenderer();
-
-		houseMr->init();
-		houseMr->setPos(0.0f, 0.0f, 50.0f);
-		houseMr->setScale(0.8f, 0.8f, 0.8f);
-		houseMr->setTexture(houseTex);
 
 		fenceM = new Model();
 
@@ -555,7 +535,7 @@ namespace GE {
 
 		quadModelRenderer->init();
 
-		quadModelRenderer->setPos(10.0f, 0.0f, -10.f);
+		quadModelRenderer->setPos(50.0f, 10.0f, 10.f);
 		quadModelRenderer->setScale(10.0f, 10.0f, 10.0f);
 
 		quadModelRenderer->setTexture(fb->getTexture());
@@ -778,13 +758,32 @@ namespace GE {
 
 		frame_count++;
 
-		shipMr->setRotation(0.0f, shipMr->getRotY() + 2.5f, 0.0f);
-
 	}
 
 	// Draw method.  Will modify this to render more complex scenes
 	// For now clears the background
 	void GameEngine::draw() {
+
+		mainPos = cam->getPos();
+		mainTarget = cam->getTarget();
+		up = cam->getUpDir();
+
+		mirrorPos = mainPos;
+		mirrorPos.z = -mainPos.z;
+
+		mirrorTarget = mainTarget;
+		mirrorTarget.z = -mainTarget.z;
+
+		mirrorUp = up;
+		mirrorUp.z = -up.z;
+
+		//camMirror->setPos(mirrorPos);
+		mirrorCam->setTarget(mirrorTarget);
+		mirrorCam->setUpDir(mirrorUp);
+		mirrorCam->updateCamMatrices();
+
+		glm::lookAt(mirrorPos, mirrorTarget, mirrorUp);
+
 		fb->beginRender();
 
 		glViewport(0, 0, w, h);
@@ -792,13 +791,41 @@ namespace GE {
 		glEnable(GL_DEPTH_TEST);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-		skybox->draw(cam);
-		mrTerrain->draw(cam, terrain);
-		shipMr->draw(cam, shipM);
-		fenceMr->draw(cam, fenceM);
-		houseMr->draw(cam, house1M);
-		bbr->draw(bb, cam);
-		ir->drawInstanced(cam, house1M);
+		skybox->draw(mirrorCam);
+		mrTerrain->draw(mirrorCam, terrain);
+		fenceMr->draw(mirrorCam, fenceM);
+		fenceMr2->draw(mirrorCam, fenceM);
+		fenceMr3->draw(mirrorCam, fenceM);
+		fenceMr4->draw(mirrorCam, fenceM);
+		fenceMr5->draw(mirrorCam, fenceM);
+		fenceMr6->draw(mirrorCam, fenceM);
+		fenceMr7->draw(mirrorCam, fenceM);
+		fenceMr8->draw(mirrorCam, fenceM);
+		fenceMr9->draw(mirrorCam, fenceM);
+		fenceMr10->draw(mirrorCam, fenceM);
+		wellMr->draw(mirrorCam, well);
+		bucketMr->draw(mirrorCam, bucket);
+		lanternMr->draw(mirrorCam, lantern);
+		lanternMr2->draw(mirrorCam, lantern);
+		lanternMr3->draw(mirrorCam, lantern);
+		lanternMr4->draw(mirrorCam, lantern);
+		lanternMr5->draw(mirrorCam, lantern);
+		lanternMr6->draw(mirrorCam, lantern);
+		lanternMr7->draw(mirrorCam, lantern);
+		lanternMr8->draw(mirrorCam, lantern);
+		bbr->draw(bb, mirrorCam);
+		bbr1->draw(bb1, mirrorCam);
+		bbr2->draw(bb2, mirrorCam);
+		bbr3->draw(bb3, mirrorCam);
+		bbr4->draw(bb4, mirrorCam);
+		bbr5->draw(bb5, mirrorCam);
+		bbr6->draw(bb6, mirrorCam);
+		bbr7->draw(bb7, mirrorCam);
+		bbr8->draw(bb8, mirrorCam);
+		bbr10->draw(bb10, mirrorCam);
+		ir->drawInstanced(mirrorCam, house1M);
+		ir2->drawInstanced(mirrorCam, riceBase);
+		ir3->drawInstanced(mirrorCam, rice);
 
 		fb->endRender();
 
@@ -810,7 +837,6 @@ namespace GE {
 
 		skybox->draw(cam);
 		mrTerrain->draw(cam, terrain);
-		shipMr->draw(cam, shipM);
 		fenceMr->draw(cam, fenceM);
 		fenceMr2->draw(cam, fenceM);
 		fenceMr3->draw(cam, fenceM);
@@ -821,7 +847,6 @@ namespace GE {
 		fenceMr8->draw(cam, fenceM);
 		fenceMr9->draw(cam, fenceM);
 		fenceMr10->draw(cam, fenceM);
-		houseMr->draw(cam, house1M);
 		wellMr->draw(cam, well);
 		bucketMr->draw(cam, bucket);
 		lanternMr->draw(cam, lantern);
@@ -866,7 +891,6 @@ namespace GE {
 	void GameEngine::shutdown() {
 
 
-		shipMr->destroy();
 		fenceMr->destroy();
 
 		skybox->destroy();
@@ -877,9 +901,6 @@ namespace GE {
 
 		delete miniMapImg;
 		delete miniMapPlayerImg;
-
-		delete shipM;
-		delete shipMr;
 
 		delete fenceM;
 		delete fenceMr;

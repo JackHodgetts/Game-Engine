@@ -51,10 +51,9 @@ namespace GE {
 
 		//Camera
 		Camera* cam;
-		//Camera* mirrorCam;
+		Camera* mirrorCam;
 
 		//Models
-		Model* shipM;
 		Model* fenceM;
 		Model* house1M;
 		Model* well;
@@ -65,7 +64,6 @@ namespace GE {
 		Model* rice;
 
 		//Model Renderers
-		ModelRenderer* shipMr;
 		ModelRenderer* houseMr;
 		ModelRenderer* wellMr;
 		ModelRenderer* bucketMr;
@@ -96,7 +94,6 @@ namespace GE {
 		ModelRenderer* mrTerrain;
 
 		//Textures
-		Texture* shipTex;
 		Texture* fenceTex;
 		Texture* houseTex;
 		Texture* wellTex;
@@ -181,6 +178,8 @@ namespace GE {
 
 		Model* quadModel;
 		ModelRenderer* quadModelRenderer;
+
+		glm::vec3 mainPos, mainTarget, up, mirrorPos, mirrorTarget, mirrorUp;
 	};
 
 	// Helper function

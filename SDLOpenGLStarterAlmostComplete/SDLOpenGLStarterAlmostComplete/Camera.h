@@ -180,20 +180,20 @@ namespace GE {
 		}
 
 		//Mirror
-		//void reflectOverPlane(const glm::vec3& planeNormal, const glm::vec3& pointOnPlane) {
-		//	glm::vec3 toPos = pos - pointOnPlane;
-		//	glm::vec3 toTarget = (pos + target) - pointOnPlane;
+		void reflectOverPlane(const glm::vec3& planeNormal, const glm::vec3& pointOnPlane) {
+			glm::vec3 toPos = pos - pointOnPlane;
+			glm::vec3 toTarget = (pos + target) - pointOnPlane;
 
-		//	glm::vec3 reflectedPos = glm::reflect(toPos, planeNormal) + pointOnPlane;
-		//	glm::vec3 reflectedTarget = glm::reflect(toTarget, planeNormal) + pointOnPlane;
+			glm::vec3 reflectedPos = glm::reflect(toPos, planeNormal) + pointOnPlane;
+			glm::vec3 reflectedTarget = glm::reflect(toTarget, planeNormal) + pointOnPlane;
 
-		//	pos = reflectedPos;
-		//	target = glm::normalize(reflectedTarget - reflectedPos);
+			pos = reflectedPos;
+			target = glm::normalize(reflectedTarget - reflectedPos);
 
-		//	up = glm::reflect(up, planeNormal);
+			up = glm::reflect(up, planeNormal);
 
-		//	updateCamMatrices();
-		//}
+			updateCamMatrices();
+		}
 
 	private:
 		// Member variables
