@@ -777,7 +777,6 @@ namespace GE {
 		mirrorUp = up;
 		mirrorUp.z = -up.z;
 
-		//camMirror->setPos(mirrorPos);
 		mirrorCam->setTarget(mirrorTarget);
 		mirrorCam->setUpDir(mirrorUp);
 		mirrorCam->updateCamMatrices();
